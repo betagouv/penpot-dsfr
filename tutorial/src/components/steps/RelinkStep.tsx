@@ -1,8 +1,8 @@
 import { fr } from '@codegouvfr/react-dsfr';
 import { Alert } from '@codegouvfr/react-dsfr/Alert';
-import { Notice } from '@codegouvfr/react-dsfr/Notice';
 
-import { ConsoleScript, OpenConsoleInstructions } from '@tutorial/src/components/ConsoleScript';
+import { OpenConsoleInstructions } from '@tutorial/src/components/ConsoleScript';
+import { olderVersionValue } from '@tutorial/src/components/DsfrVersionSelect';
 import { relinkCopiesScript } from '@tutorial/src/console-scripts';
 
 export interface RelinkStepProps {
@@ -13,13 +13,14 @@ export interface RelinkStepProps {
 
 export function RelinkStep({ latestDsfrVersion, dsfrVersion }: RelinkStepProps) {
   const isOutdated = !!latestDsfrVersion && !!dsfrVersion && dsfrVersion !== latestDsfrVersion;
+  const mockupsVersionLabel = dsfrVersion === olderVersionValue ? 'une ancienne version du DSFR' : `la v${dsfrVersion}`;
 
   return (
     <>
       <Alert
         severity="warning"
         as="h2"
-        title="Étape temporaire, en attendant l’échange de bibliothèque dans Penpot"
+        title="Étape temporaire en attendant l’échange de bibliothèque dans Penpot"
         className={fr.cx('fr-mb-4w')}
         description="Vos maquettes utilisent les composants de votre fichier DSFR dans Figma, qui n’est pas celui converti pour Penpot : une fois importés, leurs composants ont un lien cassé vers le DSFR. Penpot ne sait pas encore rebrancher des maquettes sur une autre bibliothèque."
       />
@@ -40,7 +41,8 @@ export function RelinkStep({ latestDsfrVersion, dsfrVersion }: RelinkStepProps) 
       <h2 className={fr.cx('fr-h4', 'fr-mt-4w')}>1. Exécuter le script</h2>
       <ol>
         <li>Dans Penpot, ouvrez le tableau de bord de l’équipe où vous avez importé le DSFR et vos maquettes, sans ouvrir de fichier.</li>
-        <OpenConsoleInstructions />
+        {/* Pasting was allowed with the fonts script, run before in the same browser */}
+        <OpenConsoleInstructions script={relinkCopiesScript} pastingAlreadyAllowed />
         <li>
           Le navigateur vous demande alors, dans deux fenêtres successives :
           <ul>
@@ -57,50 +59,26 @@ export function RelinkStep({ latestDsfrVersion, dsfrVersion }: RelinkStepProps) 
         </li>
       </ol>
 
-      <ConsoleScript script={relinkCopiesScript} />
-
-      <h2 className={fr.cx('fr-h4')}>2. Vérifier le résultat</h2>
-      <p>La console indique le nombre de composants reliés, puis signale ceux qui demandent votre attention :</p>
-      <ul>
-        <li>
-          <strong>« relié à … (nom différent) »</strong> ou <strong>« relié par son nom »</strong> : vérifiez dans le fichier que le bon composant a
-          été retenu ;
-        </li>
-        <li>
-          les éléments <strong>« 🚫 »</strong> détachés sont des repères internes aux fichiers DSFR de Figma (grilles…), absents du DSFR pour Penpot,
-          rien à faire ;
-        </li>
-        <li>
-          <strong>« non relié, détaché »</strong> : ces éléments gardent leur apparence mais ne sont plus des composants, remplacez-les par leur
-          équivalent du DSFR si besoin.
-        </li>
-      </ul>
+      <h2 className={fr.cx('fr-h4', 'fr-mt-4w')}>2. Vérifier le résultat</h2>
       <p>
-        Ouvrez ensuite le fichier : un clic droit sur un composant DSFR doit proposer <strong>Afficher le composant principal</strong>. Pour remplacer
-        un composant par un autre, sélectionnez-le et utilisez <strong>Échanger composant</strong> dans le panneau de droite.
+        La console indique combien de composants ont été reliés au DSFR. Ceux qu’elle signale comme non reliés gardent leur apparence mais ne sont
+        plus des composants : une fois le fichier ouvert, remplacez-les si besoin par leur équivalent DSFR depuis l’onglet <strong>Ressources</strong>
+        .
       </p>
       <p>
         Si Penpot affiche « <strong>Il y a des mises à jour dans les Bibliothèques Partagées</strong> », cliquez sur <strong>Mettre à jour</strong>.
       </p>
 
-      <h2 className={fr.cx('fr-h4', 'fr-mt-4w')}>Apparence des composants</h2>
-      <p>
-        Les composants gardent l’apparence qu’ils avaient dans Figma, même une fois reliés à la version du DSFR installée : Penpot ne met à jour une
-        copie de composant que lorsque sa bibliothèque change après coup.
-        {isOutdated && (
-          <>
-            {' '}
-            Vos maquettes utilisant la v{dsfrVersion}, leurs composants peuvent donc différer de la v{latestDsfrVersion} installée.
-          </>
-        )}{' '}
-        Pour donner à un composant l’apparence de la version installée, faites un clic droit dessus puis <strong>Annuler les modifications</strong> :
-        attention, ses personnalisations (libellé, icône…) sont alors perdues.
-      </p>
+      {/* Mockups made with the installed version already look like it: Penpot only updates copies when their library changes afterwards */}
       {isOutdated && (
-        <Notice
-          className={fr.cx('fr-mb-2w')}
-          title={`Les composants retirés ou fortement remaniés entre la v${dsfrVersion} et la v${latestDsfrVersion} peuvent ne pas être reliés : vérifiez-les une fois le fichier ouvert.`}
-        />
+        <>
+          <h2 className={fr.cx('fr-h4', 'fr-mt-4w')}>Maquettes faites avec {mockupsVersionLabel}</h2>
+          <p>
+            Une fois reliés, vos composants gardent l’apparence de {mockupsVersionLabel}. Pour passer l’un d’eux à la v{latestDsfrVersion}, faites un
+            clic droit dessus puis <strong>Annuler les modifications</strong> : ses personnalisations (libellé, icône…) sont alors perdues.
+          </p>
+          <p>Les composants retirés ou fortement remaniés depuis peuvent ne pas être reliés : vérifiez-les une fois le fichier ouvert.</p>
+        </>
       )}
     </>
   );

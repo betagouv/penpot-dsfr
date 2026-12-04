@@ -27,6 +27,8 @@
   if (/file-id=/.test(location.href)) {
     throw new Error('Lancez ce script depuis le tableau de bord de l’équipe, sans ouvrir le fichier de maquettes');
   }
+  await checkWebglRenderer();
+
   const files = [];
   for (const project of await call('get-projects', { teamId })) {
     // Projects in the trash are listed too, while their files are not marked as deleted

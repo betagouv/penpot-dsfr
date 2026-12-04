@@ -18,7 +18,10 @@ export function ImportFileStep({ file, releaseFile, previousFileKeys }: ImportFi
 
   return (
     <>
-      <p>{file.description}</p>
+      <p>
+        {/* The descriptions start with an article ("Les…", "Des…"), also shown alone in lists */}
+        Ce fichier contient {file.description.charAt(0).toLowerCase() + file.description.slice(1)}
+      </p>
       {file.note && <p className={fr.cx('fr-text--sm')}>{file.note}</p>}
 
       <h2 className={fr.cx('fr-h4', 'fr-mt-4w')}>1. Télécharger le fichier</h2>
@@ -33,6 +36,13 @@ export function ImportFileStep({ file, releaseFile, previousFileKeys }: ImportFi
 
       <h2 className={fr.cx('fr-h4', 'fr-mt-4w')}>2. L’importer dans Penpot</h2>
       <ol>
+        {/* The first imported file needs the project, created right before so its purpose is obvious */}
+        {previousFileKeys.length === 0 && (
+          <li>
+            Dans Penpot, depuis le tableau de bord de votre équipe, créez un projet nommé par exemple <code>DSFR</code> avec le bouton{' '}
+            <strong>+ Nouveau projet</strong>.
+          </li>
+        )}
         <li>
           Dans Penpot, survolez votre projet <code>DSFR</code> et cliquez sur le bouton d’options <strong>…</strong> qui apparaît.
         </li>
@@ -48,18 +58,28 @@ export function ImportFileStep({ file, releaseFile, previousFileKeys }: ImportFi
 
       {previousFileKeys.length > 0 ? (
         <p>
-          À l’import, Penpot relie automatiquement ce fichier aux bibliothèques {previousLabels} déjà partagées dans votre équipe, en les retrouvant
-          par leur nom : ne renommez pas les fichiers du DSFR. Si plusieurs bibliothèques portent le même nom dans votre équipe, Penpot vous demandera
-          laquelle utiliser.
+          Penpot relie ce fichier aux bibliothèques {previousLabels} grâce à leur nom, ou vous demande lesquelles utiliser s’il en trouve plusieurs.
         </p>
       ) : (
         <p>Ce premier fichier ne dépend d’aucun autre. Le partager comme bibliothèque permettra aux fichiers suivants de s’y relier.</p>
       )}
 
-      <Notice
-        className={fr.cx('fr-mb-2w')}
-        title="Importez un seul fichier à la fois et attendez la fin de l’import : plusieurs imports simultanés peuvent échouer. Le partage en bibliothèque est indispensable pour que les fichiers suivants puissent s’y relier."
-      />
+      {/* Only when the required files are imported one by one (release without their bundle): the next ones depend on this one */}
+      {!file.optional && (
+        <Notice
+          className={fr.cx('fr-mb-2w')}
+          title="Importez un seul fichier à la fois et attendez la fin de l’import : plusieurs imports simultanés peuvent échouer. Le partage en bibliothèque est indispensable pour que les fichiers suivants puissent s’y relier."
+        />
+      )}
+      <ExtraFontsNotices file={file} />
+    </>
+  );
+}
+
+// Proprietary fonts used by a file besides Marianne, to add to the team from the user computer
+export function ExtraFontsNotices({ file }: { file: DsfrFileDefinition }) {
+  return (
+    <>
       {file.extraFonts?.map((font) => (
         <Notice
           key={font.family}

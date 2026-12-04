@@ -3,6 +3,11 @@ import { Accordion } from '@codegouvfr/react-dsfr/Accordion';
 import { Button } from '@codegouvfr/react-dsfr/Button';
 import { useEffect, useRef, useState } from 'react';
 
+import consoleAllowPastingImage from '@tutorial/src/assets/console-allow-pasting.png';
+import consolePasteImage from '@tutorial/src/assets/console-paste.png';
+import consolePastedScriptImage from '@tutorial/src/assets/console-pasted-script.png';
+import { Screenshot } from '@tutorial/src/components/Screenshot';
+
 export interface ConsoleScriptProps {
   // Source code of the script to paste into the browser console
   script: string;
@@ -44,7 +49,7 @@ export function ConsoleScript({ script }: ConsoleScriptProps) {
 
   return (
     <>
-      <div className={fr.cx('fr-mt-2w', 'fr-mb-3w')} style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.5rem 1rem' }}>
+      <div className={fr.cx('fr-my-2w')} style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.5rem 1rem' }}>
         <Button iconId="fr-icon-clipboard-line" priority="secondary" onClick={copy}>
           Copier le script
         </Button>
@@ -63,7 +68,7 @@ export function ConsoleScript({ script }: ConsoleScriptProps) {
 
       <Accordion
         label="Voir le script"
-        className={fr.cx('fr-mb-4w')}
+        className={fr.cx('fr-mb-2w')}
         expanded={isCodeExpanded}
         onExpandedChange={(expanded) => setIsCodeExpanded(expanded)}
       >
@@ -88,8 +93,14 @@ export function ConsoleScript({ script }: ConsoleScriptProps) {
   );
 }
 
-// Shared instructions to open the console and paste a script
-export function OpenConsoleInstructions() {
+export interface OpenConsoleInstructionsProps extends ConsoleScriptProps {
+  // The browser asks once to allow pasting into its console: steps after a first script skip it
+  pastingAlreadyAllowed?: boolean;
+}
+
+// Shared instructions to open the console and paste a script, its copy button in the step that uses it. The screenshots
+// are taken with Firefox, the prompt and the warning of Chrome and Edge being at the same place
+export function OpenConsoleInstructions({ script, pastingAlreadyAllowed = false }: OpenConsoleInstructionsProps) {
   return (
     <>
       <li>
@@ -98,9 +109,41 @@ export function OpenConsoleInstructions() {
         <kbd style={{ whiteSpace: 'nowrap' }}>Cmd + Option + K</kbd> avec Firefox.
       </li>
       <li>
-        Copiez le script avec le bouton ci-dessous, collez-le dans la console et appuyez sur <kbd>Entrée</kbd>. La première fois, le navigateur peut
-        bloquer le collage et demander de saisir une phrase (par exemple <code>autoriser le collage</code> ou <code>allow pasting</code>) : saisissez
-        celle indiquée, puis collez à nouveau.
+        Copiez le script avec le bouton ci-dessous. Dans la console, videz les messages déjà affichés avec le bouton en haut à gauche (une corbeille
+        dans Firefox, un cercle barré dans Chrome et Edge), puis cliquez sur la ligne qui commence par <code>»</code> ou <code>&gt;</code> et collez-y
+        le script.
+        <ConsoleScript script={script} />
+        <Screenshot
+          src={consolePasteImage}
+          alt="Console de Firefox : le bouton corbeille en haut à gauche est entouré avec la mention « 1. Videz la console », et la dernière ligne, qui commence par », avec la mention « 2. Cliquez ici, puis collez le script »."
+          maxWidth={720}
+          copyright="Mozilla Firefox"
+          caption="Vider la console, puis coller le script sur sa dernière ligne"
+        />
+      </li>
+      {!pastingAlreadyAllowed && (
+        <li>
+          <strong>Le navigateur refuse le collage ?</strong> C’est une protection de Chrome, Edge et Firefox la première fois : tapez au clavier la
+          phrase qu’il indique (<code>autoriser le collage</code> ou <code>allow pasting</code>), appuyez sur <kbd>Entrée</kbd> si elle le demande,
+          puis collez à nouveau.
+          <Screenshot
+            src={consoleAllowPastingImage}
+            alt="Console de Firefox : le message « Attention aux fraudes » demande de saisir « autoriser le collage » ; la ligne en dessous est entourée avec la mention « Tapez « autoriser le collage » ici, puis collez à nouveau »."
+            maxWidth={720}
+            copyright="Mozilla Firefox"
+            caption="Le message affiché par Firefox au premier collage"
+          />
+        </li>
+      )}
+      <li>
+        Appuyez sur <kbd>Entrée</kbd> pour lancer le script.
+        <Screenshot
+          src={consolePastedScriptImage}
+          alt="Console de Firefox : le script collé occupe la zone de saisie, entourée avec la mention « Script collé : appuyez sur Entrée »."
+          maxWidth={720}
+          copyright="Mozilla Firefox"
+          caption="Le script collé, prêt à être lancé"
+        />
       </li>
     </>
   );

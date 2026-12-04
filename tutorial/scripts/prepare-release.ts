@@ -4,6 +4,8 @@
 // file will have once imported into Penpot (shown to the user, and used by Penpot to link the libraries), which is only
 // in the archive manifest. So assets are downloaded into a cache folder to read it, they are not served by the tutorial.
 //
+// The bundle of the required files (`npm run release:bundle`) is proposed instead of them when it is part of the release.
+//
 // Usage: `npm run release:prepare` (latest release) or `RELEASE_TAG=release-04102025 npm run release:prepare`
 import { createWriteStream, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -11,8 +13,8 @@ import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { ReadableStream } from 'node:stream/web';
 
-import { dsfrFileKeys, dsfrFiles } from '@tutorial/src/config/dsfr-files';
-import { Release, ReleaseFile } from '@tutorial/src/config/release';
+import { DsfrFileKey, coreBundleAssetPattern, dsfrFileKeys, dsfrFiles, requiredDsfrFileKeys } from '@tutorial/src/config/dsfr-files';
+import { Release, ReleaseBundle, ReleaseFile } from '@tutorial/src/config/release';
 import { readPenpotManifest } from '@tutorial/src/utils/penpot-archive';
 
 const repository = process.env.RELEASE_REPOSITORY || 'betagouv/penpot-dsfr';
@@ -96,6 +98,35 @@ async function main() {
     } satisfies ReleaseFile;
   }
 
+  let core: ReleaseBundle | undefined;
+  const coreAsset = githubRelease.assets.find((asset) => coreBundleAssetPattern.test(asset.name));
+
+  if (coreAsset) {
+    console.log(`- ${coreAsset.name} (${Math.round(coreAsset.size / 1024 / 1024)} MB, bundle)`);
+
+    const archivePath = path.join(releaseCacheDirectory, coreAsset.name);
+    await download(coreAsset.browser_download_url, archivePath, coreAsset.size);
+
+    // The bundle must hold exactly the required files of this release, not those of a previous build
+    const bundledNames = readPenpotManifest(new Uint8Array(readFileSync(archivePath))).files.map((file) => file.name);
+    const fileKeys = requiredDsfrFileKeys.filter((key) => files[key] && bundledNames.includes(files[key].fileName));
+
+    if (fileKeys.length !== requiredDsfrFileKeys.length || bundledNames.length !== fileKeys.length) {
+      throw new Error(
+        `the bundle "${coreAsset.name}" contains ${bundledNames.join(', ')} instead of the required files of the release, build it again with \`npm run release:bundle\``
+      );
+    }
+
+    core = {
+      assetName: coreAsset.name,
+      downloadUrl: coreAsset.browser_download_url,
+      size: coreAsset.size,
+      fileKeys: fileKeys satisfies DsfrFileKey[],
+    };
+  } else {
+    console.warn('no bundle of the required files found, the tutorial will import them one by one (see `npm run release:bundle`)');
+  }
+
   const release: Release = {
     repository: repository,
     tag: githubRelease.tag_name,
@@ -103,6 +134,7 @@ async function main() {
     publishedAt: githubRelease.published_at,
     htmlUrl: githubRelease.html_url,
     files: files,
+    ...(core ? { core } : {}),
   };
 
   writeFileSync(outputFile, `${JSON.stringify(release, null, 2)}\n`);

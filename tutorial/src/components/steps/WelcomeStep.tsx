@@ -1,95 +1,118 @@
 import { fr } from '@codegouvfr/react-dsfr';
+import { Button } from '@codegouvfr/react-dsfr/Button';
 import { CallOut } from '@codegouvfr/react-dsfr/CallOut';
+import { Checkbox } from '@codegouvfr/react-dsfr/Checkbox';
+import { ChangeEvent } from 'react';
 
 import { SituationFields } from '@tutorial/src/components/SituationFields';
-import { DsfrFileKey, dsfrFiles } from '@tutorial/src/config/dsfr-files';
 import { Release, getDsfrVersion } from '@tutorial/src/config/release';
-import { minimumPenpotVersion, penpotSaasUrl, penpotSigUrl, penpotUrl } from '@tutorial/src/config/tutorial';
-import { formatFileSize } from '@tutorial/src/utils/format';
+import { penpotSaasUrl, penpotSigUrl, penpotUrl } from '@tutorial/src/config/tutorial';
 
 export interface WelcomeStepProps {
   release: Release;
-  fileKeys: DsfrFileKey[];
   hasFigmaFiles: boolean | null;
   onHasFigmaFilesChange: (hasFigmaFiles: boolean) => void;
   dsfrVersion: string | null;
   onDsfrVersionChange: (dsfrVersion: string) => void;
+  checkedPrerequisites: string[];
+  onCheckedPrerequisitesChange: (checkedPrerequisites: string[]) => void;
 }
 
-export function WelcomeStep({ release, fileKeys, hasFigmaFiles, onHasFigmaFilesChange, dsfrVersion, onDsfrVersionChange }: WelcomeStepProps) {
+export function WelcomeStep({
+  release,
+  hasFigmaFiles,
+  onHasFigmaFilesChange,
+  dsfrVersion,
+  onDsfrVersionChange,
+  checkedPrerequisites,
+  onCheckedPrerequisitesChange,
+}: WelcomeStepProps) {
   const latestDsfrVersion = getDsfrVersion(release);
+  const checkboxProps = (id: string) => ({
+    name: 'before-starting',
+    value: id,
+    checked: checkedPrerequisites.includes(id),
+    onChange: (event: ChangeEvent<HTMLInputElement>) =>
+      onCheckedPrerequisitesChange(
+        event.target.checked ? [...checkedPrerequisites, id] : checkedPrerequisites.filter((checkedId) => checkedId !== id)
+      ),
+  });
 
   return (
     <>
       <p>
-        Ce parcours vous accompagne pour installer les bibliothèques du Système de Design de l’État (DSFR) dans votre espace Penpot. Comptez une
-        quinzaine de minutes.{' '}
+        Ce parcours installe les bibliothèques du Système de Design de l’État (DSFR) dans votre équipe{' '}
         <a href={penpotUrl} target="_blank" rel="noopener noreferrer">
           Penpot
-        </a>{' '}
-        est un outil de conception d’interfaces libre et open source, alternative à Figma.
-      </p>
-      <p>
-        Penpot ne permet pas encore de partager une bibliothèque d’une équipe à une autre. Les fichiers du DSFR doivent donc être importés dans votre
-        propre équipe, l’un après l’autre car ils dépendent les uns des autres. En les partageant comme bibliothèques au fur et à mesure, Penpot relie
-        automatiquement chaque nouveau fichier à ceux déjà importés.
+        </a>
+        , l’outil de conception libre alternatif à Figma : les pictogrammes, les fondamentaux (couleurs, typographies, icônes…) et les composants,
+        puis, si vous le souhaitez, des exemples de pages. Comptez une quinzaine de minutes.
       </p>
 
-      <h2 className={fr.cx('fr-h4', 'fr-mt-4w')}>Ce que vous allez importer</h2>
-      <ul>
-        {fileKeys.map((key) => (
-          <li key={key}>
-            <strong>{dsfrFiles[key].label}</strong>
-            {dsfrFiles[key].optional && ' (facultatif)'} : {dsfrFiles[key].description}{' '}
-            <span className={fr.cx('fr-text--sm')} style={{ color: fr.colors.decisions.text.mention.grey.default }}>
-              {formatFileSize(release.files[key]!.size)}
-            </span>
-          </li>
-        ))}
-      </ul>
-
-      <h2 className={fr.cx('fr-h4', 'fr-mt-4w')}>Quelle instance Penpot utiliser ?</h2>
-      <ul>
-        <li>
-          <strong>
-            <a href={penpotSigUrl} target="_blank" rel="noopener noreferrer">
-              L’instance du Service d’information du Gouvernement (SIG)
-            </a>
-          </strong>
-          , qui gère le Système de Design de l’État : c’est l’instance proposée par défaut aux administrations.
-        </li>
-        <li>
-          <strong>L’instance interne de votre administration</strong>, si elle en dispose : utilisez-la en priorité.
-        </li>
-        <li>
-          <strong>Une instance installée sur votre propre infrastructure</strong>, si vos maquettes sont très confidentielles.
-        </li>
-      </ul>
-      <p className={fr.cx('fr-text--sm')}>
-        L’instance publique{' '}
-        <a href={penpotSaasUrl} target="_blank" rel="noopener noreferrer">
-          design.penpot.app
-        </a>{' '}
-        de l’éditeur de Penpot n’est pas destinée aux maquettes de l’administration, réservez-la à des cas particuliers.
-      </p>
-
-      <CallOut title="Avant de commencer" iconId="fr-icon-information-line" titleAs="h2" bodyAs="div" classes={{ text: fr.cx('fr-text--md') }}>
-        <ul className={fr.cx('fr-mb-0')}>
-          <li>Disposez d’un compte sur l’instance Penpot choisie, dans l’équipe où vous concevrez vos maquettes.</li>
+      {/* Testers skipped this choice when it was a list among others, and installed the DSFR on another instance */}
+      <CallOut
+        title="D’abord : sur quelle instance Penpot travaillez-vous ?"
+        iconId="fr-icon-arrow-right-line"
+        titleAs="h2"
+        bodyAs="div"
+        colorVariant="blue-ecume"
+        classes={{ text: fr.cx('fr-text--md') }}
+      >
+        <p>
+          Le DSFR s’installe dans l’instance et l’équipe où vous concevrez vos maquettes. Par défaut, utilisez{' '}
+          <strong>l’instance du Service d’information du Gouvernement (SIG)</strong>, qui gère le DSFR.
+        </p>
+        <Button
+          iconId="fr-icon-external-link-line"
+          iconPosition="right"
+          linkProps={{ href: penpotSigUrl, target: '_blank', rel: 'noopener noreferrer' }}
+        >
+          Ouvrir l’instance du SIG
+        </Button>
+        <ul className={fr.cx('fr-mt-2w', 'fr-mb-0', 'fr-text--sm')}>
+          <li>Votre administration a sa propre instance ? Utilisez-la en priorité.</li>
           <li>
-            L’instance doit être en version {minimumPenpotVersion} ou plus récente : c’est à partir de cette version que Penpot relie automatiquement
-            les fichiers importés entre eux.
+            L’instance publique{' '}
+            <a href={penpotSaasUrl} target="_blank" rel="noopener noreferrer">
+              design.penpot.app
+            </a>{' '}
+            n’est pas destinée aux maquettes de l’administration.
           </li>
-          <li>
-            Le DSFR est conçu sur Figma, puis converti automatiquement pour Penpot à chaque nouvelle version : ne modifiez pas les fichiers du DSFR
-            une fois importés, vos changements ne seraient pas repris dans les versions suivantes.
-          </li>
-          <li>Utilisez de préférence un navigateur basé sur Chromium (Chrome, Edge…), mieux supporté par Penpot pour les fichiers volumineux.</li>
-          <li>Gardez cette page ouverte à côté de Penpot le temps de l’installation, votre progression est conservée sur ce navigateur.</li>
         </ul>
       </CallOut>
 
-      <h2 className={fr.cx('fr-h4', 'fr-mt-4w')}>Votre situation</h2>
+      {/* A checklist to tick for oneself, not required to go on: the tutorial cannot check any of it */}
+      <Checkbox
+        legend="Avant de commencer"
+        classes={{ root: fr.cx('fr-mt-4w'), legend: fr.cx('fr-h4', 'fr-mb-2w') }}
+        options={[
+          {
+            label: 'Connectez-vous à l’instance choisie, en créant votre compte si vous n’en avez pas encore.',
+            nativeInputProps: checkboxProps('account'),
+          },
+          {
+            label: (
+              <span>
+                Ouvrez l’équipe dans laquelle vous concevrez vos maquettes. Évitez l’espace <strong>Projets personnels</strong>, qui n’est qu’à vous
+                et ne peut pas être partagé : si l’équipe de votre service n’existe pas encore, créez-la avec <strong>Créer une équipe</strong> dans
+                le menu des équipes en haut à gauche, et invitez-y vos collègues.
+              </span>
+            ),
+            nativeInputProps: checkboxProps('team'),
+          },
+          {
+            label:
+              'Si Chrome ou Edge est déjà installé sur votre ordinateur, utilisez-le : ils gèrent mieux que Firefox et Safari les fichiers volumineux du DSFR. Sinon, votre navigateur habituel convient.',
+            nativeInputProps: checkboxProps('browser'),
+          },
+          {
+            label: 'Gardez cette page ouverte à côté de Penpot pendant l’installation, pour suivre les étapes au fur et à mesure.',
+            nativeInputProps: checkboxProps('page'),
+          },
+        ]}
+      />
+
+      <h2 className={fr.cx('fr-h4', 'fr-mt-2w')}>Votre situation</h2>
       <SituationFields
         latestDsfrVersion={latestDsfrVersion}
         hasFigmaFiles={hasFigmaFiles}

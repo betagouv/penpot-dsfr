@@ -1,12 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
 
+import { BeforeImportStep } from '@tutorial/src/components/steps/BeforeImportStep';
 import { EndStep } from '@tutorial/src/components/steps/EndStep';
 import { FigmaPluginStep } from '@tutorial/src/components/steps/FigmaPluginStep';
 import { FontsStep } from '@tutorial/src/components/steps/FontsStep';
+import { ImportCoreStep } from '@tutorial/src/components/steps/ImportCoreStep';
 import { ImportFileStep } from '@tutorial/src/components/steps/ImportFileStep';
 import { OptionalFilesStep } from '@tutorial/src/components/steps/OptionalFilesStep';
-import { PrepareWorkspaceStep } from '@tutorial/src/components/steps/PrepareWorkspaceStep';
 import { RelinkStep } from '@tutorial/src/components/steps/RelinkStep';
 import { SituationStep } from '@tutorial/src/components/steps/SituationStep';
 import { WelcomeStep } from '@tutorial/src/components/steps/WelcomeStep';
@@ -25,11 +26,12 @@ export const Welcome: Story = {
   render: () => (
     <WelcomeStep
       release={releaseFixture}
-      fileKeys={['pictogrammes', 'fondamentaux', 'composants', 'modeles', 'beta']}
       hasFigmaFiles={null}
       onHasFigmaFilesChange={fn()}
       dsfrVersion={null}
       onDsfrVersionChange={fn()}
+      checkedPrerequisites={[]}
+      onCheckedPrerequisitesChange={fn()}
     />
   ),
 };
@@ -38,11 +40,12 @@ export const WelcomeOutdatedVersion: Story = {
   render: () => (
     <WelcomeStep
       release={releaseFixture}
-      fileKeys={['pictogrammes', 'fondamentaux', 'composants', 'modeles', 'beta']}
       hasFigmaFiles={true}
       onHasFigmaFilesChange={fn()}
       dsfrVersion="1.12"
       onDsfrVersionChange={fn()}
+      checkedPrerequisites={[]}
+      onCheckedPrerequisitesChange={fn()}
     />
   ),
 };
@@ -57,8 +60,12 @@ export const Fonts: Story = {
   render: () => <FontsStep />,
 };
 
-export const PrepareWorkspace: Story = {
-  render: () => <PrepareWorkspaceStep />,
+export const BeforeImport: Story = {
+  render: () => <BeforeImportStep />,
+};
+
+export const ImportCore: Story = {
+  render: () => <ImportCoreStep bundle={releaseFixture.core!} />,
 };
 
 export const ImportFirstFile: Story = {
@@ -82,7 +89,9 @@ export const ImportWithExtraFont: Story = {
 };
 
 export const OptionalFiles: Story = {
-  render: () => <OptionalFilesStep release={releaseFixture} fileKeys={['modeles', 'beta']} selectedFileKeys={['beta']} onChange={fn()} />,
+  render: () => (
+    <OptionalFilesStep release={releaseFixture} fileKeys={['modeles', 'beta']} selectedFileKeys={['beta']} onChange={fn()} hasFigmaFiles={true} />
+  ),
 };
 
 export const FigmaPlugin: Story = {

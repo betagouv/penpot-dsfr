@@ -46,14 +46,15 @@ export const dsfrFiles: Record<DsfrFileKey, DsfrFileDefinition> = {
     key: 'composants',
     label: 'Composants',
     description: 'Les composants d’interface (boutons, en-tête, formulaires…) à utiliser dans vos maquettes.',
-    note: 'Pour rester fluide dans Penpot, ce fichier ne contient pas les planches d’exemples présentant chaque composant en contexte (desktop et mobile) : il diffère donc du fichier Figma, mais tous les composants, en thème clair comme en thème sombre, sont présents.',
+    note: 'Pour rester fluide dans Penpot, ce fichier ne contient pas les planches d’exemples présentant chaque composant en contexte (desktop et mobile).',
     optional: false,
     assetPattern: /composants/i,
   },
   modeles: {
     key: 'modeles',
     label: 'Modèles',
-    description: 'Des exemples de pages et de parcours construits avec les composants.',
+    description:
+      'Des pages types déjà assemblées avec les composants (connexion, création de compte, formulaires, pages d’erreur), à reprendre dans vos maquettes.',
     optional: true,
     assetPattern: /mod[eè]les/i,
     // Only 6 texts of the server error pages (desktop and mobile), probably to render without web fonts (checked on v1.15)
@@ -67,6 +68,13 @@ export const dsfrFiles: Record<DsfrFileKey, DsfrFileDefinition> = {
     assetPattern: /b[eê]ta/i,
   },
 };
+
+// The required files are also released merged into a single `.penpot` file (`npm run release:bundle`), imported at once with
+// the links between them: no import order to respect. Its name must not match the `assetPattern` of a single file
+export function getCoreBundleAssetName(composantsAssetName: string): string {
+  return composantsAssetName.replace(/composants/i, 'core');
+}
+export const coreBundleAssetPattern = /^dsfr_core_.*\.penpot$/i;
 
 export const requiredDsfrFileKeys = dsfrFileKeys.filter((key) => !dsfrFiles[key].optional);
 export const optionalDsfrFileKeys = dsfrFileKeys.filter((key) => dsfrFiles[key].optional);

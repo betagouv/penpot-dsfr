@@ -3,25 +3,26 @@ import { inflateSync, strFromU8 } from 'fflate';
 // A `.penpot` file (binfile v3) is a ZIP archive containing a `manifest.json`, one JSON entry per file/page/shape
 // and binary storage objects (images, fonts...). Big DSFR files contain more than 65535 entries so ZIP64 has to be supported.
 //
-// Only reading is needed: the release script takes the name of each file from its manifest
+// The release scripts read the name of each file from its manifest, and merge several archives into one (see `penpot-bundle.ts`)
 
-const LOCAL_FILE_HEADER_SIGNATURE = 0x04034b50;
-const CENTRAL_DIRECTORY_HEADER_SIGNATURE = 0x02014b50;
-const END_OF_CENTRAL_DIRECTORY_SIGNATURE = 0x06054b50;
-const ZIP64_END_OF_CENTRAL_DIRECTORY_SIGNATURE = 0x06064b50;
-const ZIP64_END_OF_CENTRAL_DIRECTORY_LOCATOR_SIGNATURE = 0x07064b50;
+export const LOCAL_FILE_HEADER_SIGNATURE = 0x04034b50;
+export const CENTRAL_DIRECTORY_HEADER_SIGNATURE = 0x02014b50;
+export const END_OF_CENTRAL_DIRECTORY_SIGNATURE = 0x06054b50;
+export const ZIP64_END_OF_CENTRAL_DIRECTORY_SIGNATURE = 0x06064b50;
+export const ZIP64_END_OF_CENTRAL_DIRECTORY_LOCATOR_SIGNATURE = 0x07064b50;
 const ZIP64_EXTRA_FIELD_ID = 0x0001;
-const UINT16_MAX = 0xffff;
-const UINT32_MAX = 0xffffffff;
+export const UINT16_MAX = 0xffff;
+export const UINT32_MAX = 0xffffffff;
 
-const METHOD_STORED = 0;
-const METHOD_DEFLATED = 8;
+export const METHOD_STORED = 0;
+export const METHOD_DEFLATED = 8;
 
 export const MANIFEST_ENTRY_NAME = 'manifest.json';
 
 export interface ZipEntry {
   name: string;
   method: number;
+  crc32: number;
   compressedSize: number;
   uncompressedSize: number;
   localHeaderOffset: number;
@@ -117,6 +118,7 @@ export function readZipEntries(archive: Uint8Array): ZipEntry[] {
     const entry: ZipEntry = {
       name: strFromU8(nameBytes),
       method: view.getUint16(position + 10, true),
+      crc32: view.getUint32(position + 16, true),
       compressedSize: view.getUint32(position + 20, true),
       uncompressedSize: view.getUint32(position + 24, true),
       localHeaderOffset: view.getUint32(position + 42, true),

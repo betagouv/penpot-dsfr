@@ -39,10 +39,27 @@ const release: Release = {
 };
 
 describe('getSteps()', () => {
+  it('should import the required files at once when the release has their bundle', () => {
+    const releaseWithBundle: Release = {
+      ...release,
+      core: { assetName: 'core.penpot', downloadUrl: '', size: 3, fileKeys: ['pictogrammes', 'fondamentaux', 'composants'] },
+    };
+
+    expect(getSteps({ optionalFiles: ['beta'], hasFigmaFiles: false }, releaseWithBundle)).toStrictEqual([
+      'welcome',
+      'before-import',
+      'core',
+      'optional-files',
+      'file-beta',
+      'fonts',
+      'end',
+    ]);
+  });
+
   it('should only include available and selected files', () => {
     expect(getSteps({ optionalFiles: [], hasFigmaFiles: null }, release)).toStrictEqual([
       'welcome',
-      'prepare',
+      'before-import',
       'file-pictogrammes',
       'file-fondamentaux',
       'file-composants',
@@ -53,7 +70,7 @@ describe('getSteps()', () => {
 
     expect(getSteps({ optionalFiles: ['beta', 'modeles'], hasFigmaFiles: true }, release)).toStrictEqual([
       'welcome',
-      'prepare',
+      'before-import',
       'file-pictogrammes',
       'file-fondamentaux',
       'file-composants',
@@ -88,15 +105,6 @@ describe('getPhases()', () => {
     expect(isFirstStepAfterImports(steps, 'relink')).toBe(false);
     expect(isFirstStepAfterImports(steps, 'end')).toBe(false);
     expect(isFirstStepAfterImports(steps, 'file-beta')).toBe(false);
-    expect(getPhases(steps)).toStrictEqual([
-      'Préparation',
-      'Pictogrammes',
-      'Fondamentaux',
-      'Composants',
-      'Compléments',
-      'Police',
-      'Maquettes existantes',
-      'Conception',
-    ]);
+    expect(getPhases(steps)).toStrictEqual(['Bienvenue', 'Réglages', 'Bibliothèques', 'Compléments', 'Police', 'Maquettes existantes', 'Conception']);
   });
 });

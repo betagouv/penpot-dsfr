@@ -6,7 +6,8 @@ import { getPreviousMinorVersions } from '@tutorial/src/config/release';
 import { figmaLibraryUpdateGuideUrl } from '@tutorial/src/config/tutorial';
 
 const previousVersionsCount = 10;
-const olderVersionValue = 'older';
+// Versions before the listed ones
+export const olderVersionValue = 'older';
 
 export interface DsfrVersionSelectProps {
   // The version converted for Penpot

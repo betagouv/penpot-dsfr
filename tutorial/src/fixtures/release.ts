@@ -39,4 +39,10 @@ export const releaseFixture: Release = {
       fileName: 'DSFR - Bêta - V1.15 (Community)',
     },
   },
+  core: {
+    assetName: 'dsfr_core_v1-15.penpot',
+    downloadUrl: 'https://github.com/betagouv/penpot-dsfr/releases',
+    size: 131109860,
+    fileKeys: ['pictogrammes', 'fondamentaux', 'composants'],
+  },
 };

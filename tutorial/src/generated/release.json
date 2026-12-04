@@ -35,5 +35,15 @@
       "size": 40175621,
       "fileName": "DSFR - v1.15.0 - Bêta"
     }
+  },
+  "core": {
+    "assetName": "dsfr_core_v1-15.penpot",
+    "downloadUrl": "https://github.com/betagouv/penpot-dsfr/releases/download/release-18112026/dsfr_core_v1-15.penpot",
+    "size": 199149405,
+    "fileKeys": [
+      "pictogrammes",
+      "fondamentaux",
+      "composants"
+    ]
   }
 }

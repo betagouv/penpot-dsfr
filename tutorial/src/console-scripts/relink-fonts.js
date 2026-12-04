@@ -16,8 +16,30 @@
   // @include shared/api.js
   // @include shared/fonts.js
 
+  await checkWebglRenderer();
+
   const teamFonts = await loadTeamFonts();
   log(`Polices de l’équipe : ${[...teamFonts.familyToId.keys()].join(', ') || 'aucune'}`);
+  // Without Marianne nothing can be relinked: loading every file would only waste minutes
+  if (!teamFonts.familyToId.has('Marianne')) {
+    warnLoudly('LA POLICE MARIANNE N’EST PAS DANS CETTE ÉQUIPE : RIEN N’A ÉTÉ MODIFIÉ', [
+      'Ajoutez d’abord ses 12 variantes dans la section « Polices » du tableau de bord de l’équipe',
+      '(étape « Avant d’importer le DSFR » du tutoriel), puis relancez ce script.',
+      '',
+      'Si vous l’avez déjà ajoutée, vérifiez que vous êtes bien sur une page de l’équipe où le DSFR est importé.',
+    ]);
+    return;
+  }
+  // Texts are relinked by family, so the script goes on, but Penpot would draw the missing variants with another font
+  const missingVariants = missingMarianneVariants(teamFonts);
+  if (missingVariants.length) {
+    warnLoudly(`IL MANQUE ${missingVariants.length} VARIANTE(S) DE LA POLICE MARIANNE SUR 12`, [
+      ...missingVariants.map((variant) => `  - ${variant}`),
+      '',
+      'Les textes qui les utilisent s’afficheront avec une autre police. Le script continue : ajoutez-les ensuite',
+      'dans la section « Polices » du tableau de bord de l’équipe, puis relancez-le.',
+    ]);
+  }
   let missingFamilies;
   const relink = (value) => relinkFonts(teamFonts, value, missingFamilies);
 

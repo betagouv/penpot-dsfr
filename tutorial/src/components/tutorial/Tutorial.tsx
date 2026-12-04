@@ -4,12 +4,13 @@ import { ButtonProps } from '@codegouvfr/react-dsfr/Button';
 import { ButtonsGroup } from '@codegouvfr/react-dsfr/ButtonsGroup';
 import { ReactNode, useMemo, useRef, useState } from 'react';
 
+import { BeforeImportStep } from '@tutorial/src/components/steps/BeforeImportStep';
 import { EndStep } from '@tutorial/src/components/steps/EndStep';
 import { FigmaPluginStep } from '@tutorial/src/components/steps/FigmaPluginStep';
 import { FontsStep } from '@tutorial/src/components/steps/FontsStep';
+import { ImportCoreStep } from '@tutorial/src/components/steps/ImportCoreStep';
 import { ImportFileStep } from '@tutorial/src/components/steps/ImportFileStep';
 import { OptionalFilesStep } from '@tutorial/src/components/steps/OptionalFilesStep';
-import { PrepareWorkspaceStep } from '@tutorial/src/components/steps/PrepareWorkspaceStep';
 import { RelinkStep } from '@tutorial/src/components/steps/RelinkStep';
 import { SituationStep } from '@tutorial/src/components/steps/SituationStep';
 import { WelcomeStep } from '@tutorial/src/components/steps/WelcomeStep';
@@ -125,16 +126,20 @@ export function Tutorial({ release, storageKey = 'penpot-dsfr-tutorial', initial
         content = (
           <WelcomeStep
             release={release}
-            fileKeys={availableFileKeys}
             hasFigmaFiles={state.hasFigmaFiles}
             onHasFigmaFilesChange={(hasFigmaFiles) => setState((previousState) => ({ ...previousState, hasFigmaFiles }))}
             dsfrVersion={state.dsfrVersion}
             onDsfrVersionChange={(dsfrVersion) => setState((previousState) => ({ ...previousState, dsfrVersion }))}
+            checkedPrerequisites={state.checkedPrerequisites}
+            onCheckedPrerequisitesChange={(checkedPrerequisites) => setState((previousState) => ({ ...previousState, checkedPrerequisites }))}
           />
         );
         break;
-      case 'prepare':
-        content = <PrepareWorkspaceStep />;
+      case 'before-import':
+        content = <BeforeImportStep />;
+        break;
+      case 'core':
+        content = <ImportCoreStep bundle={release.core!} />;
         break;
       case 'optional-files':
         content = (
@@ -143,6 +148,7 @@ export function Tutorial({ release, storageKey = 'penpot-dsfr-tutorial', initial
             fileKeys={optionalFileKeys}
             selectedFileKeys={state.optionalFiles}
             onChange={(optionalFiles) => setState((previousState) => ({ ...previousState, optionalFiles }))}
+            hasFigmaFiles={state.hasFigmaFiles}
           />
         );
         break;

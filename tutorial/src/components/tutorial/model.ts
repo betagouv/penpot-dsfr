@@ -3,7 +3,8 @@ import { Release } from '@tutorial/src/config/release';
 
 export type FileStepId = `file-${DsfrFileKey}`;
 // `situation` is a detour from the last step to change the answer given at the start, so it is not part of the progress
-export type StepId = 'welcome' | 'prepare' | 'optional-files' | 'fonts' | 'figma' | 'relink' | 'end' | 'situation' | FileStepId;
+// `core` imports the required files at once, when the release has their bundle (otherwise one step per file)
+export type StepId = 'welcome' | 'before-import' | 'core' | 'optional-files' | 'fonts' | 'figma' | 'relink' | 'end' | 'situation' | FileStepId;
 
 export interface TutorialState {
   stepId: StepId;
@@ -12,6 +13,8 @@ export interface TutorialState {
   hasFigmaFiles: boolean | null;
   // DSFR version of the Figma mockups to transfer, components of another version than the converted one may lose their link
   dsfrVersion: string | null;
+  // Items of the "before starting" checklist ticked by the user, only a reminder that never blocks
+  checkedPrerequisites: string[];
 }
 
 export const initialTutorialState: TutorialState = {
@@ -19,6 +22,7 @@ export const initialTutorialState: TutorialState = {
   optionalFiles: [],
   hasFigmaFiles: null,
   dsfrVersion: null,
+  checkedPrerequisites: [],
 };
 
 export function toFileStepId(key: DsfrFileKey): FileStepId {
@@ -35,14 +39,16 @@ export function getAvailableFileKeys(release: Release): DsfrFileKey[] {
 
 export function getSteps(state: Pick<TutorialState, 'optionalFiles' | 'hasFigmaFiles'>, release: Release): StepId[] {
   const availableFileKeys = getAvailableFileKeys(release);
-  const requiredFileSteps = availableFileKeys.filter((key) => !dsfrFiles[key].optional).map(toFileStepId);
+  const requiredFileSteps: StepId[] = release.core ? ['core'] : availableFileKeys.filter((key) => !dsfrFiles[key].optional).map(toFileStepId);
   const optionalFileKeys = availableFileKeys.filter((key) => dsfrFiles[key].optional);
   // Keep the definition order whatever the selection order is
   const optionalFileSteps = optionalFileKeys.filter((key) => state.optionalFiles.includes(key)).map(toFileStepId);
 
   return [
     'welcome',
-    'prepare',
+    // The font and the renderer the files need: before the imports, Penpot should one day link the texts to the font while
+    // importing them, and a file opened without the WebGL renderer has broken layouts
+    'before-import',
     ...requiredFileSteps,
     ...(optionalFileKeys.length > 0 ? (['optional-files'] as const) : []),
     ...optionalFileSteps,
@@ -63,13 +69,17 @@ export function getStepAfterSituation(state: Pick<TutorialState, 'hasFigmaFiles'
 export function getStepPhase(stepId: StepId): string {
   const fileKey = getFileKeyFromStepId(stepId);
   if (fileKey) {
-    return dsfrFiles[fileKey].optional ? 'Compléments' : dsfrFiles[fileKey].label;
+    // The required files imported one by one (release without their bundle) share the phase of the bundle
+    return dsfrFiles[fileKey].optional ? 'Compléments' : 'Bibliothèques';
   }
 
   switch (stepId) {
     case 'welcome':
-    case 'prepare':
-      return 'Préparation';
+      return 'Bienvenue';
+    case 'before-import':
+      return 'Réglages';
+    case 'core':
+      return 'Bibliothèques';
     case 'optional-files':
       return 'Compléments';
     case 'fonts':
@@ -102,12 +112,14 @@ export function getStepTitle(stepId: StepId): string {
   switch (stepId) {
     case 'welcome':
       return 'Bienvenue';
-    case 'prepare':
-      return 'Préparer votre espace Penpot';
+    case 'before-import':
+      return 'Avant d’importer le DSFR';
+    case 'core':
+      return 'Importer les bibliothèques du DSFR';
     case 'optional-files':
       return 'Fichiers complémentaires';
     case 'fonts':
-      return 'Relier la police Marianne';
+      return 'Relier les textes à la police Marianne';
     case 'figma':
       return 'Transférer vos maquettes Figma';
     case 'relink':

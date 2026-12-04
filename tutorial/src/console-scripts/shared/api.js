@@ -1,7 +1,32 @@
 // Shared by the console scripts, inserted where a script has `// @include shared/api.js` (see `index.ts`).
-// Defines `log`, `call` (Penpot RPC API with the session of the user) and `toVerbose`.
+// Defines `log`, `warnLoudly`, `checkWebglRenderer`, `call` (Penpot RPC API with the session of the user) and `toVerbose`.
 const started = Date.now();
 const log = (message) => console.log(`[${Math.round((Date.now() - started) / 1000)} s] ${message}`);
+
+// A problem the user must not miss among the progress lines: framed with "!" lines (visible even when the console
+// ignores the styles) and in large bold text
+const warnLoudly = (title, lines) => {
+  const frame = '!'.repeat(70);
+  console.warn(
+    `%c${frame}\n!!! ${title}\n${frame}\n\n${lines.join('\n')}\n\n${frame}`,
+    'font-size: 15px; font-weight: bold; line-height: 1.5; color: #b34000; background: #fff4f3; padding: 8px'
+  );
+};
+
+// The WebGL renderer is a choice of each person ("Your account > Settings"), offered unless the instance disables the
+// `render-switch` flag (enabled by default, so absent from `penpotFlags` on most instances). Without it, the DSFR files
+// are slow and some elements are drawn wrong (one-sided borders…)
+const checkWebglRenderer = async () => {
+  if (String(globalThis.penpotFlags ?? '').includes('disable-render-switch')) return;
+  const profile = await call('get-profile', {});
+  if (profile?.props?.renderer === 'wasm') return;
+  warnLoudly('LE RENDU WEBGL N’EST PAS ACTIVÉ SUR VOTRE COMPTE', [
+    'Sans lui, les fichiers du DSFR sont lents et certains éléments s’affichent mal',
+    '(par exemple les bordures des champs de formulaire).',
+    '',
+    'Pour l’activer : menu de votre profil en bas à gauche > Votre compte > Configuration > Rendu WebGL.',
+  ]);
+};
 
 // Large files take a while to download, so the progress is reported every few seconds
 const call = async (method, body, transit = false) => {
@@ -34,7 +59,8 @@ const call = async (method, body, transit = false) => {
     chunks.push(value);
     size += value.length;
     if (Date.now() - lastReport > 3000) {
-      log(`  ${method} : ${(size / 1e6).toFixed(0)} Mo reçus…`);
+      // Below the line announcing what is loaded, so it needs no name
+      log(`  ${(size / 1e6).toFixed(0)} Mo téléchargés, patientez…`);
       lastReport = Date.now();
     }
   }

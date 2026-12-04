@@ -5,16 +5,29 @@
 // converter (empty id) refer to unknown ids, shown as "Missing font". They are relinked to the team font having the
 // same family.
 
-// Family name → font id of the team, and all the valid ids
+// Family name → font id of the team, all the valid ids, and the variants as `family/style/weight`
 const loadTeamFonts = async () => {
   const familyToId = new Map();
   const validIds = new Set();
+  const variants = new Set();
   for (const variant of await call('get-font-variants', { teamId })) {
     const id = `custom-${variant.fontId}`;
     validIds.add(id);
+    variants.add(`${variant.fontFamily}/${variant.fontStyle}/${variant.fontWeight}`);
     if (!familyToId.has(variant.fontFamily)) familyToId.set(variant.fontFamily, id);
   }
-  return { familyToId, validIds };
+  return { familyToId, validIds, variants };
+};
+
+// The 12 variants of the official Marianne family (desktop TTF files), all used by the DSFR files
+const marianneWeights = { 100: 'Thin', 300: 'Light', 400: 'Regular', 500: 'Medium', 700: 'Bold', 800: 'ExtraBold' };
+const missingMarianneVariants = ({ variants }) => {
+  const missing = [];
+  for (const [weight, label] of Object.entries(marianneWeights)) {
+    if (!variants.has(`Marianne/normal/${weight}`)) missing.push(`Marianne ${label}`);
+    if (!variants.has(`Marianne/italic/${weight}`)) missing.push(`Marianne ${label} Italic`);
+  }
+  return missing;
 };
 
 // Replaces in place every unknown font id whose family exists in the team, returns the number of replacements.

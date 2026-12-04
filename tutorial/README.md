@@ -8,9 +8,19 @@ It is meant to be displayed into a modal (iframe) of https://www.systeme-de-desi
 
 Penpot has no way to share a library across teams, so each team imports the DSFR files on its own. Since the files reference each other (`Composants` uses colors, typographies and components of `Fondamentaux` and `Pictogrammes`...), they must be imported in the dependency order, each one shared as a library before importing the next.
 
-Since Penpot 2.19, importing a `.penpot` file links each library it uses to the shared file of the team having the same name (when there is exactly one, otherwise Penpot asks which one to use). So the release files are imported as they are: the tutorial only links to them (directly on the GitHub release, a plain download needs no CORS headers) and explains each step. Users must not rename the imported files.
+Since Penpot 2.19, importing a `.penpot` file links each library it uses (and not part of the same `.penpot` file) to the shared file of the team having the same name (when there is exactly one, otherwise Penpot asks which one to use). So the release files are imported as they are: the tutorial only links to them (directly on the GitHub release, a plain download needs no CORS headers) and explains each step. Users must not rename the imported files.
 
 `npm run release:prepare` describes the latest release into `src/generated/release.json`: it downloads the assets into a cache folder only to read, from their manifest, the name each file will have in Penpot.
+
+The required files (Pictogrammes, Fondamentaux, Composants) are also offered as a single `.penpot` file holding the three of them with the links between them (`relations` of the manifest), so users import them at once without an order to respect. It cannot be built by the browser (GitHub release assets have no CORS headers), so it is added to each release by hand:
+
+```sh
+npm run release:prepare  # downloads the files of the release
+npm run release:bundle   # merges them into `dsfr_core_<version>.penpot` and prints the `gh release upload` command
+npm run release:prepare  # once uploaded, so the tutorial proposes it instead of the files one by one
+```
+
+The bundle must stay under the import limits of Penpot 2.19+ (500,000 entries, 500 MiB of decompressed JSON), checked by `release:bundle`: Modèles and Bêta would exceed it, they stay separate files.
 
 ## Development
 

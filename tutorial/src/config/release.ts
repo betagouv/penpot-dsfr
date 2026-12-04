@@ -11,6 +11,14 @@ export interface ReleaseFile {
   fileName: string;
 }
 
+// Several DSFR files merged into a single `.penpot` file, Penpot creating them and the links between them at once
+export interface ReleaseBundle {
+  assetName: string;
+  downloadUrl: string;
+  size: number;
+  fileKeys: DsfrFileKey[];
+}
+
 export interface Release {
   repository: string;
   tag: string;
@@ -18,6 +26,8 @@ export interface Release {
   publishedAt: string;
   htmlUrl: string;
   files: Partial<Record<DsfrFileKey, ReleaseFile>>;
+  // The required files at once, when the bundle has been added to the release
+  core?: ReleaseBundle;
 }
 
 export const release = releaseJson as Release;

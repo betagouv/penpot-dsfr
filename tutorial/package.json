@@ -20,6 +20,7 @@
     "build:storybook": "storybook build -o dist/storybook",
     "preview": "vite preview",
     "release:prepare": "tsx scripts/prepare-release.ts",
+    "release:bundle": "tsx scripts/build-core-bundle.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "tsc --noEmit",

@@ -1,7 +1,9 @@
 import { fr } from '@codegouvfr/react-dsfr';
+import { Accordion } from '@codegouvfr/react-dsfr/Accordion';
 import { Alert } from '@codegouvfr/react-dsfr/Alert';
 import { Button, ButtonProps } from '@codegouvfr/react-dsfr/Button';
 import { ButtonsGroup } from '@codegouvfr/react-dsfr/ButtonsGroup';
+import { useRef, useState } from 'react';
 
 import figmaPluginExportDoneImage from '@tutorial/src/assets/figma-plugin-export-done.png';
 import figmaPluginLibrariesImage from '@tutorial/src/assets/figma-plugin-libraries.png';
@@ -16,6 +18,10 @@ export interface FigmaPluginStepProps {
 }
 
 export function FigmaPluginStep({ notImportedFileKeys, onImportFile }: FigmaPluginStepProps) {
+  // Rare case kept collapsed, opened by the link of the export instructions
+  const [areOtherLibrariesExpanded, setAreOtherLibrariesExpanded] = useState(false);
+  const otherLibrariesRef = useRef<HTMLDivElement>(null);
+
   return (
     <>
       <p>
@@ -27,12 +33,11 @@ export function FigmaPluginStep({ notImportedFileKeys, onImportFile }: FigmaPlug
         équipe à l’étape suivante.
       </p>
       <p className={fr.cx('fr-text--sm')}>
-        La conversion est réalisée par le plugin dans Figma, sur votre poste, et vous importez vous-même le fichier obtenu. Ce fonctionnement dépend
-        toutefois du code réellement publié : pour des maquettes très sensibles, n’hésitez pas à le vérifier, son{' '}
+        Ce plugin, publié par Penpot en{' '}
         <a href={figmaPluginSourceUrl} target="_blank" rel="noopener noreferrer">
-          code source
-        </a>{' '}
-        étant ouvert.
+          open source
+        </a>
+        , convertit vos maquettes sur votre poste : vous importez ensuite vous-même le fichier obtenu dans Penpot.
       </p>
 
       <h2 className={fr.cx('fr-h4', 'fr-mt-4w')}>1. Exporter avec le plugin Penpot Exporter</h2>
@@ -50,24 +55,37 @@ export function FigmaPluginStep({ notImportedFileKeys, onImportFile }: FigmaPlug
       >
         Ouvrir le plugin Penpot Exporter
       </Button>
-      <ol>
-        <li>
-          Dans la section <strong>External Libraries</strong>, le plugin liste les bibliothèques utilisées par vos maquettes, chacune avec un champ
-          pour son adresse dans Penpot.
-        </li>
-        <li>
-          <strong>Laissez vides les champs des bibliothèques du DSFR</strong> : l’étape suivante relie vos maquettes au DSFR, quelle que soit la copie
-          ou la version du DSFR utilisée dans Figma.
-        </li>
-        <li>
-          Pour vos autres bibliothèques (composants maison…), collez l’adresse de leur fichier dans Penpot : voir{' '}
-          <a href="#autres-bibliotheques">plus bas</a>.
-        </li>
-        <li>
-          Lancez l’export avec <strong>Start Export</strong>, puis enregistrez le fichier <code>.penpot</code> obtenu avec{' '}
-          <strong>Download File</strong>. Le plugin peut signaler la police Marianne : elle est déjà ajoutée à votre équipe, il n’y a rien à faire.
-        </li>
-      </ol>
+      {/* Wrapped so the counter numbering this list stays in this div: in its scope, the list of the accordion below would be numbered "4.1" */}
+      <div>
+        <ol>
+          <li>
+            Dans la section <strong>External Libraries</strong>, le plugin liste les bibliothèques utilisées par vos maquettes, chacune avec un champ
+            pour son adresse dans Penpot.
+          </li>
+          <li>
+            <strong>Laissez vides les champs des bibliothèques du DSFR</strong> : l’étape suivante relie vos maquettes au DSFR, quelle que soit la
+            copie ou la version du DSFR utilisée dans Figma.
+          </li>
+          <li>
+            Pour vos autres bibliothèques (composants maison…), collez l’adresse de leur fichier dans Penpot : voir{' '}
+            <a
+              href="#autres-bibliotheques"
+              onClick={(event) => {
+                event.preventDefault();
+                setAreOtherLibrariesExpanded(true);
+                otherLibrariesRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }}
+            >
+              plus bas
+            </a>
+            .
+          </li>
+          <li>
+            Lancez l’export avec <strong>Start Export</strong>, puis enregistrez le fichier <code>.penpot</code> obtenu avec{' '}
+            <strong>Download File</strong>. Le plugin peut signaler la police Marianne : elle est déjà ajoutée à votre équipe, il n’y a rien à faire.
+          </li>
+        </ol>
+      </div>
 
       <Screenshot
         src={figmaPluginLibrariesImage}
@@ -128,33 +146,40 @@ export function FigmaPluginStep({ notImportedFileKeys, onImportFile }: FigmaPlug
         Comme pour les fichiers DSFR, importez le fichier <code>.penpot</code> obtenu dans le projet de votre choix, dans la même équipe que vos
         bibliothèques DSFR.
       </p>
-      <p>
-        <strong>N’ouvrez pas encore ce fichier</strong> et passez directement à l’étape suivante : à la première ouverture, Penpot détache
-        définitivement les composants dont il ne trouve pas la bibliothèque, ce qui est le cas de vos composants DSFR tant qu’ils ne sont pas reliés.
-      </p>
+      <Alert
+        severity="warning"
+        className={fr.cx('fr-mb-4w')}
+        title="N’ouvrez pas encore ce fichier"
+        description="Passez directement à l’étape suivante : à la première ouverture, Penpot détache définitivement les composants DSFR qui ne sont pas encore reliés."
+      />
 
-      <h2 id="autres-bibliotheques" className={fr.cx('fr-h4', 'fr-mt-4w')}>
-        Vos maquettes utilisent d’autres de vos fichiers Figma ?
-      </h2>
-      <p>
-        Si votre fichier utilise aussi vos propres bibliothèques Figma (composants maison, maquettes partagées par une autre équipe…), elles
-        apparaissent elles aussi dans la section <strong>External Libraries</strong> du plugin. Pour que le lien soit conservé, ces bibliothèques
-        doivent déjà se trouver dans votre espace Penpot : transférez donc vos fichiers en commençant par ceux dont les autres dépendent.
-      </p>
-      <ol>
-        <li>
-          Commencez par les fichiers qui n’utilisent aucune autre de vos bibliothèques, seulement le DSFR : par exemple votre bibliothèque de
-          composants maison.
-        </li>
-        <li>Exportez-le et importez-le comme ci-dessus, puis reliez-le au DSFR avec le script de l’étape suivante, toujours sans l’ouvrir avant.</li>
-        <li>
-          Faites ensuite un clic droit dessus dans le tableau de bord et choisissez <strong>Ajouter comme bibliothèque partagée</strong>.
-        </li>
-        <li>
-          Passez aux fichiers qui l’utilisent, en collant dans le plugin l’adresse Penpot de cette bibliothèque (celle affichée dans la barre du
-          navigateur une fois le fichier ouvert), et ainsi de suite jusqu’à vos maquettes finales.
-        </li>
-      </ol>
+      <div id="autres-bibliotheques" ref={otherLibrariesRef} style={{ scrollMarginTop: '1rem' }}>
+        <Accordion
+          label="Vos maquettes utilisent aussi d’autres bibliothèques Figma ?"
+          className={fr.cx('fr-mb-3w')}
+          expanded={areOtherLibrariesExpanded}
+          onExpandedChange={(expanded) => setAreOtherLibrariesExpanded(expanded)}
+        >
+          <p>
+            Vos propres bibliothèques (composants maison, fichiers d’une autre équipe…) doivent déjà être dans Penpot pour que le lien soit conservé.
+            Transférez donc vos fichiers en commençant par ceux dont les autres dépendent :
+          </p>
+          <ol>
+            <li>
+              Transférez d’abord ceux qui n’utilisent que le DSFR, comme ci-dessus, et reliez-les au DSFR avec le script de l’étape suivante avant de
+              les ouvrir.
+            </li>
+            <li>
+              Partagez-les : clic droit dans le tableau de bord, <strong>Ajouter comme bibliothèque partagée</strong>.
+            </li>
+            <li>
+              Pour les fichiers qui les utilisent, collez dans le plugin leur adresse Penpot (celle de la barre du navigateur, fichier ouvert), et
+              ainsi de suite jusqu’à vos maquettes.
+            </li>
+          </ol>
+        </Accordion>
+      </div>
+
       <p className={fr.cx('fr-text--sm')} style={{ color: fr.colors.decisions.text.mention.grey.default }}>
         Les fichiers très volumineux peuvent prendre du temps à exporter : préférez l’application Figma pour ordinateur, ou demandez l’aide d’une
         personne disposant d’un poste plus puissant. En cas de blocage, <a href={`mailto:${supportEmail}`}>contactez-nous</a>.
