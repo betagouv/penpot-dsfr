@@ -1,3 +1,4 @@
+import exportFigmaFilesSource from '@tutorial/src/console-scripts/export-figma-files.js?raw';
 import relinkCopiesSource from '@tutorial/src/console-scripts/relink-copies.js?raw';
 import relinkFontsSource from '@tutorial/src/console-scripts/relink-fonts.js?raw';
 import apiSource from '@tutorial/src/console-scripts/shared/api.js?raw';
@@ -25,5 +26,6 @@ export function assembleConsoleScript(source: string, shared: Record<string, str
   });
 }
 
+export const exportFigmaFilesScript = assembleConsoleScript(exportFigmaFilesSource);
 export const relinkFontsScript = assembleConsoleScript(relinkFontsSource);
 export const relinkCopiesScript = assembleConsoleScript(relinkCopiesSource);

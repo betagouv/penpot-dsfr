@@ -10,7 +10,7 @@
 # - FIGMA_ACCESS_TOKEN, PENPOT_ACCESS_TOKEN, PENPOT_BASE_URL (see figpot documentation)
 #
 # Files are synchronized as-is (no page, component, color or typography exclusion) so the Penpot files are a faithful copy
-# of the Figma ones, and so components used by mockups transferred with the Penpot Exporter Figma plugin can always be bound.
+# of the Figma ones, and so components used by mockups transferred with the Penpot importer can always be bound.
 # The only exception is the presentation frames of Composants (see below)
 #
 

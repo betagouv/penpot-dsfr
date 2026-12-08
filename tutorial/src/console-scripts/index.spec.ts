@@ -1,7 +1,7 @@
 import { Script } from 'node:vm';
 import { describe, expect, it } from 'vitest';
 
-import { assembleConsoleScript, relinkCopiesScript, relinkFontsScript } from './index';
+import { assembleConsoleScript, exportFigmaFilesScript, relinkCopiesScript, relinkFontsScript } from './index';
 
 describe('assembleConsoleScript()', () => {
   it('should replace a marker by the shared file, with its indentation', () => {
@@ -23,5 +23,9 @@ describe('assembleConsoleScript()', () => {
     expect(script).toContain('const relinkFonts');
     // Only compiled, not run
     expect(() => new Script(script)).not.toThrow();
+  });
+
+  it('should produce a valid export-figma-files script', () => {
+    expect(() => new Script(exportFigmaFilesScript)).not.toThrow();
   });
 });

@@ -17,7 +17,7 @@ flowchart LR
   figma("DSFR Figma files") --> sync("figpot<br>(scripts/synchronize.sh)") --> penpot("Penpot files of this project")
   penpot --> export("manual export") --> release(".penpot files in a GitHub release")
   release --> tutorial("interactive tutorial") --> team("Penpot workspace of a product team")
-  mockups("Figma mockups of the team") --> plugin("Penpot Exporter plugin") --> team
+  mockups("Figma mockups of the team") --> importer("Penpot importer") --> team
   classDef figma fill:#e3e3fd,stroke:#000091,color:#161616;
   classDef penpot fill:#dffee6,stroke:#18753c,color:#161616;
   classDef release fill:#feecc2,stroke:#b34000,color:#161616;
@@ -25,12 +25,12 @@ flowchart LR
   class figma,mockups figma;
   class penpot,team penpot;
   class release release;
-  class sync,export,tutorial,plugin step;
+  class sync,export,tutorial,importer step;
 ```
 
 1. **Conversion, done once per DSFR version by us**: [figpot](https://github.com/betagouv/figpot) synchronizes the 5 DSFR Figma files into Penpot files, keeping the links between them. They are exported as `.penpot` files and published in [the releases](https://github.com/betagouv/penpot-dsfr/releases). Product teams never have to convert the DSFR themselves.
 2. **Installation, done once per Penpot team**: Penpot cannot share a library across teams, so each team imports the files into its own workspace. Since the files reference each other, they must be imported in order, each one shared as a library before importing the next: since Penpot 2.19, an import links the libraries of the file to the shared files of the team having the same name. The [interactive tutorial](https://betagouv.github.io/penpot-dsfr/) guides users through these steps (it is also opened from [the page proposed to the DSFR documentation](documentation/)).
-3. **Transfer of existing mockups, optional**: product teams convert their own Figma files with the official [Penpot Exporter](https://www.figma.com/community/plugin/1219369440655168734/penpot-exporter) Figma plugin, giving it the Penpot addresses of their DSFR libraries so the components stay bound. Their mockups should use the same DSFR version as the one installed: the tutorial asks for it and advises migrating in Figma first, otherwise components with a lost link have to be fixed by hand in Penpot (teams starting from scratch use the installed version).
+3. **Transfer of existing mockups, optional**: product teams convert their own Figma files with the official [Penpot importer](https://importer.penpot.dev/), from `.fig` files saved by hand or with a script of the tutorial. Another script then binds their components to the DSFR libraries of the team. Their mockups should use the same DSFR version as the one installed: the tutorial asks for it and advises migrating in Figma first, otherwise components with a lost link have to be fixed by hand in Penpot (teams starting from scratch use the installed version).
 
 The files depend on each other in this order (each file can use the previous ones):
 

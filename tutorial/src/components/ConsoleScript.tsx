@@ -11,10 +11,14 @@ import { Screenshot } from '@tutorial/src/components/Screenshot';
 export interface ConsoleScriptProps {
   // Source code of the script to paste into the browser console
   script: string;
+  // Where the script runs
+  site?: ConsoleScriptSite;
 }
 
+export type ConsoleScriptSite = 'penpot' | 'figma';
+
 // Copy button and readable source of a script the user pastes into the browser console
-export function ConsoleScript({ script }: ConsoleScriptProps) {
+export function ConsoleScript({ script, site = 'penpot' }: ConsoleScriptProps) {
   const codeRef = useRef<HTMLPreElement>(null);
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'failed'>('idle');
   // Incremented on each successful copy, so a new click shows the confirmation for the full duration again
@@ -73,8 +77,8 @@ export function ConsoleScript({ script }: ConsoleScriptProps) {
         onExpandedChange={(expanded) => setIsCodeExpanded(expanded)}
       >
         <p className={fr.cx('fr-text--sm')}>
-          Coller du code dans la console donne accès à votre compte : ne le faites qu’avec un code de confiance. Celui-ci n’échange qu’avec votre
-          instance Penpot, et vous pouvez le relire ci-dessous.
+          Coller du code dans la console donne accès à votre compte : ne le faites qu’avec un code de confiance. Celui-ci n’échange qu’avec{' '}
+          {site === 'figma' ? 'Figma' : 'votre instance Penpot'}, et vous pouvez le relire ci-dessous.
         </p>
         <pre
           ref={codeRef}
@@ -100,19 +104,19 @@ export interface OpenConsoleInstructionsProps extends ConsoleScriptProps {
 
 // Shared instructions to open the console and paste a script, its copy button in the step that uses it. The screenshots
 // are taken with Firefox, the prompt and the warning of Chrome and Edge being at the same place
-export function OpenConsoleInstructions({ script, pastingAlreadyAllowed = false }: OpenConsoleInstructionsProps) {
+export function OpenConsoleInstructions({ script, site = 'penpot', pastingAlreadyAllowed = false }: OpenConsoleInstructionsProps) {
   return (
     <>
       <li>
-        Dans l’onglet Penpot (pas celui de ce tutoriel), ouvrez la console du navigateur : <kbd>F12</kbd> puis l’onglet <strong>Console</strong>. Sous
-        macOS, utilisez <kbd style={{ whiteSpace: 'nowrap' }}>Cmd + Option + J</kbd> avec les navigateurs Chrome et Edge, ou{' '}
-        <kbd style={{ whiteSpace: 'nowrap' }}>Cmd + Option + K</kbd> avec Firefox.
+        Dans l’onglet {site === 'figma' ? 'Figma' : 'Penpot'} (pas celui de ce tutoriel), ouvrez la console du navigateur : <kbd>F12</kbd> puis
+        l’onglet <strong>Console</strong>. Sous macOS, utilisez <kbd style={{ whiteSpace: 'nowrap' }}>Cmd + Option + J</kbd> avec les navigateurs
+        Chrome et Edge, ou <kbd style={{ whiteSpace: 'nowrap' }}>Cmd + Option + K</kbd> avec Firefox.
       </li>
       <li>
         Copiez le script avec le bouton ci-dessous. Dans la console, videz les messages déjà affichés avec le bouton en haut à gauche (une corbeille
         dans Firefox, un cercle barré dans Chrome et Edge), puis cliquez sur la ligne qui commence par <code>»</code> ou <code>&gt;</code> et collez-y
         le script.
-        <ConsoleScript script={script} />
+        <ConsoleScript script={script} site={site} />
         <Screenshot
           src={consolePasteImage}
           alt="Console de Firefox : le bouton corbeille en haut à gauche est entouré avec la mention « 1. Videz la console », et la dernière ligne, qui commence par », avec la mention « 2. Cliquez ici, puis collez le script »."

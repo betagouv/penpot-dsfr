@@ -49,7 +49,7 @@ const relinkFonts = ({ familyToId, validIds }, value, missingFamilies) => {
         }
         count++;
       } else if (node['~:font-family'] === 'sourcesanspro') {
-        // Penpot's built-in default font, left by the Figma plugin when it did not get the font of a text style
+        // Penpot's built-in default font, left by the conversion when it did not get the font of a text style
         node['~:font-id'] = 'sourcesanspro';
         if (/^(normal-)?400$/.test(node['~:font-variant-id'] ?? '')) node['~:font-variant-id'] = 'regular';
         count++;

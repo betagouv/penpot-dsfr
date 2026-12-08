@@ -6,7 +6,7 @@ import { ReactNode, useMemo, useRef, useState } from 'react';
 
 import { BeforeImportStep } from '@tutorial/src/components/steps/BeforeImportStep';
 import { EndStep } from '@tutorial/src/components/steps/EndStep';
-import { FigmaPluginStep } from '@tutorial/src/components/steps/FigmaPluginStep';
+import { FigmaTransferStep } from '@tutorial/src/components/steps/FigmaTransferStep';
 import { FontsStep } from '@tutorial/src/components/steps/FontsStep';
 import { ImportCoreStep } from '@tutorial/src/components/steps/ImportCoreStep';
 import { ImportFileStep } from '@tutorial/src/components/steps/ImportFileStep';
@@ -155,7 +155,12 @@ export function Tutorial({ release, storageKey = 'penpot-dsfr-tutorial', initial
         content = <FontsStep />;
         break;
       case 'figma':
-        content = <FigmaPluginStep />;
+        content = (
+          <FigmaTransferStep
+            exportMethod={state.figmaExportMethod}
+            onExportMethodChange={(figmaExportMethod) => setState((previousState) => ({ ...previousState, figmaExportMethod }))}
+          />
+        );
         break;
       case 'relink':
         content = <RelinkStep latestDsfrVersion={latestDsfrVersion} dsfrVersion={state.dsfrVersion} />;

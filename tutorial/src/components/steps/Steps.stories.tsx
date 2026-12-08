@@ -3,7 +3,7 @@ import { fn } from 'storybook/test';
 
 import { BeforeImportStep } from '@tutorial/src/components/steps/BeforeImportStep';
 import { EndStep } from '@tutorial/src/components/steps/EndStep';
-import { FigmaPluginStep } from '@tutorial/src/components/steps/FigmaPluginStep';
+import { FigmaTransferStep } from '@tutorial/src/components/steps/FigmaTransferStep';
 import { FontsStep } from '@tutorial/src/components/steps/FontsStep';
 import { ImportCoreStep } from '@tutorial/src/components/steps/ImportCoreStep';
 import { ImportFileStep } from '@tutorial/src/components/steps/ImportFileStep';
@@ -94,8 +94,16 @@ export const OptionalFiles: Story = {
   ),
 };
 
-export const FigmaPlugin: Story = {
-  render: () => <FigmaPluginStep />,
+export const FigmaTransfer: Story = {
+  render: () => <FigmaTransferStep exportMethod={null} onExportMethodChange={fn()} />,
+};
+
+export const FigmaTransferManual: Story = {
+  render: () => <FigmaTransferStep exportMethod="manual" onExportMethodChange={fn()} />,
+};
+
+export const FigmaTransferScript: Story = {
+  render: () => <FigmaTransferStep exportMethod="script" onExportMethodChange={fn()} />,
 };
 
 export const Relink: Story = {

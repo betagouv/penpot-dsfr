@@ -6,6 +6,9 @@ export type FileStepId = `file-${DsfrFileKey}`;
 // `core` imports the required files at once, when the release has their bundle (otherwise one step per file)
 export type StepId = 'welcome' | 'before-import' | 'core' | 'optional-files' | 'fonts' | 'figma' | 'relink' | 'end' | 'situation' | FileStepId;
 
+// How the Figma files are saved on the computer before being converted: one by one by hand, or all at once with a script
+export type FigmaExportMethod = 'manual' | 'script';
+
 export interface TutorialState {
   stepId: StepId;
   optionalFiles: DsfrFileKey[];
@@ -13,6 +16,7 @@ export interface TutorialState {
   hasFigmaFiles: boolean | null;
   // DSFR version of the Figma mockups to transfer, components of another version than the converted one may lose their link
   dsfrVersion: string | null;
+  figmaExportMethod: FigmaExportMethod | null;
   // Items of the "before starting" checklist ticked by the user, only a reminder that never blocks
   checkedPrerequisites: string[];
 }
@@ -22,6 +26,7 @@ export const initialTutorialState: TutorialState = {
   optionalFiles: [],
   hasFigmaFiles: null,
   dsfrVersion: null,
+  figmaExportMethod: null,
   checkedPrerequisites: [],
 };
 

@@ -1,6 +1,6 @@
 # Interactive tutorial
 
-Static web application guiding a product team to install the DSFR `.penpot` files into its own Penpot workspace, and then to transfer its existing Figma mockups with the [Penpot Exporter plugin](https://github.com/penpot/penpot-exporter-figma-plugin).
+Static web application guiding a product team to install the DSFR `.penpot` files into its own Penpot workspace, and then to transfer its existing Figma mockups with the [Penpot importer](https://importer.penpot.dev/).
 
 It is meant to be displayed into a modal (iframe) of https://www.systeme-de-design.gouv.fr/, so their website has nothing dynamic to host. It also works as a standalone page (header and footer are only displayed when not embedded, `?embedded` forces the embedded mode).
 

@@ -45,7 +45,7 @@ export const DsfrInstalled: Story = {
   },
 };
 
-export const FigmaPlugin: Story = {
+export const FigmaTransfer: Story = {
   args: {
     storageKey: 'storybook-tutorial-figma',
     initialState: { stepId: 'figma', hasFigmaFiles: true, dsfrVersion: '1.15' },
