@@ -1,23 +1,17 @@
 import { fr } from '@codegouvfr/react-dsfr';
 import { Button } from '@codegouvfr/react-dsfr/Button';
-import { Notice } from '@codegouvfr/react-dsfr/Notice';
 
 import { marianneArchiveName, marianneFontUrl } from '@tutorial/src/config/tutorial';
 
-// Settings the DSFR files need to be displayed correctly, so before the imports: someone could open a file right after
-// importing it, and the classic renderer breaks some of their layouts. The texts are linked to the font after the imports,
-// see `FontsStep`
+// The texts are linked to the font after the imports, see `FontsStep`
 export function BeforeImportStep() {
   return (
     <>
-      <p>Les fichiers du DSFR ont besoin de deux réglages pour s’afficher correctement : faites-les avant de les importer.</p>
-      {/* Seen before acting, so a colleague joining later knows only the second one is left to do */}
-      <Notice
-        className={fr.cx('fr-mt-2w')}
-        title="La police s’ajoute une seule fois pour toute l’équipe, alors que le nouveau moteur d’affichage s’active sur le compte de chaque personne : invitez les membres de votre équipe à l’activer aussi."
-      />
+      <p>
+        Les fichiers du DSFR ont besoin de la police Marianne pour s’afficher correctement : ajoutez-la à votre équipe avant de les importer, une
+        seule fois pour tous ses membres.
+      </p>
 
-      <h2 className={fr.cx('fr-h4', 'fr-mt-4w')}>1. Ajouter la police Marianne à l’équipe</h2>
       <p>Même si la police est déjà installée sur votre ordinateur, Penpot ne l’utilise que si elle a été ajoutée à votre équipe.</p>
       <ol>
         <li>
@@ -48,20 +42,6 @@ export function BeforeImportStep() {
         </li>
         <li>
           Une fois les variantes listées comme « en attente », cliquez sur <strong>Uploader tout</strong>.
-        </li>
-      </ol>
-
-      <h2 className={fr.cx('fr-h4', 'fr-mt-4w')}>2. Activer le nouveau moteur d’affichage sur votre compte</h2>
-      <p>
-        Ce moteur, appelé « rendu WebGL » dans Penpot, est bien plus fluide sur les gros fichiers du DSFR, et sans lui la mise en page de certains
-        éléments, comme les bordures des champs de formulaire, s’affiche mal : activez-le avant d’ouvrir le moindre fichier.
-      </p>
-      <ol>
-        <li>
-          Depuis le tableau de bord, ouvrez le menu de votre profil en bas à gauche, puis <strong>Votre compte</strong>.
-        </li>
-        <li>
-          Allez dans <strong>Configuration</strong>, section <strong>Rendu WebGL</strong>, et activez-le.
         </li>
       </ol>
     </>

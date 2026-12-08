@@ -45,7 +45,7 @@ Pour découvrir le DSFR en détail, consultez la documentation des composants su
 
 :::fr-accordion[Pourquoi Penpot est-il parfois lent ?]{id='accordion-penpot-slow'}
 
-Activez le nouveau moteur de rendu (**Votre compte**, **Configuration**, **Rendu WebGL**), préférez Chrome ou Edge s’ils sont installés sur votre poste, et utilisez les fichiers du DSFR comme bibliothèques plutôt que de les ouvrir.
+Préférez Chrome ou Edge s’ils sont installés sur votre poste, et utilisez les fichiers du DSFR comme bibliothèques plutôt que de les ouvrir.
 
 :::
 

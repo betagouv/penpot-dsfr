@@ -51,8 +51,7 @@ export function getSteps(state: Pick<TutorialState, 'optionalFiles' | 'hasFigmaF
 
   return [
     'welcome',
-    // The font and the renderer the files need: before the imports, Penpot should one day link the texts to the font while
-    // importing them, and a file opened without the WebGL renderer has broken layouts
+    // The font the files need: before the imports, Penpot should one day link the texts to the font while importing them
     'before-import',
     ...requiredFileSteps,
     ...(optionalFileKeys.length > 0 ? (['optional-files'] as const) : []),
