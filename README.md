@@ -120,3 +120,12 @@ The limitations met by product teams (missing example boards, component properti
 ## Contribution
 
 If you are willing to help, have a look at [the reported issues](https://github.com/betagouv/penpot-dsfr/issues). For any question, contact us at [penpot-dsfr@beta.gouv.fr](mailto:penpot-dsfr@beta.gouv.fr).
+
+## License and terms of use
+
+> [!WARNING]
+> **Prohibited Use Outside Government Websites**
+>
+> The DSFR code is licensed under the Etalab 2.0 licence (excluding assets subject to specific conditions, such as the Marianne fonts), but its use is restricted by specific terms of use. Given its role as a marker of the French State's visual identity, the DSFR must not be used by entities outside the public administration. It cannot be used outside a .gouv.fr domain name.
+>
+> [See terms](https://github.com/GouvernementFR/dsfr/blob/main/doc/legal/cgu.md).
