@@ -10,8 +10,8 @@
   "license": "MIT",
   "scripts": {
     "postinstall": "react-dsfr copy-static-assets",
-    "predev": "react-dsfr update-icons",
-    "prebuild": "react-dsfr update-icons",
+    "predev": "react-dsfr update-icons && npm run marianne:prepare",
+    "prebuild": "react-dsfr update-icons && npm run marianne:prepare",
     "predev:storybook": "react-dsfr update-icons",
     "prebuild:storybook": "react-dsfr update-icons",
     "dev": "vite --host 0.0.0.0",
@@ -19,6 +19,7 @@
     "build": "tsc --noEmit && vite build",
     "build:storybook": "storybook build -o dist/storybook",
     "preview": "vite preview",
+    "marianne:prepare": "tsx scripts/prepare-marianne.ts",
     "release:prepare": "tsx scripts/prepare-release.ts",
     "release:bundle": "tsx scripts/build-core-bundle.ts",
     "format": "prettier --write .",

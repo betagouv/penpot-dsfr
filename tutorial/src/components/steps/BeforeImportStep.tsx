@@ -2,7 +2,7 @@ import { fr } from '@codegouvfr/react-dsfr';
 import { Button } from '@codegouvfr/react-dsfr/Button';
 import { Notice } from '@codegouvfr/react-dsfr/Notice';
 
-import { marianneFontArchiveUrl, marianneFontUrl } from '@tutorial/src/config/tutorial';
+import { marianneArchiveName, marianneFontUrl } from '@tutorial/src/config/tutorial';
 
 // Settings the DSFR files need to be displayed correctly, so before the imports: someone could open a file right after
 // importing it, and the classic renderer breaks some of their layouts. The texts are linked to the font after the imports,
@@ -27,12 +27,12 @@ export function BeforeImportStep() {
               iconId="fr-icon-download-line"
               iconPosition="left"
               priority="secondary"
-              linkProps={{ href: marianneFontArchiveUrl, target: '_blank', rel: 'noopener noreferrer' }}
+              linkProps={{ href: `./${marianneArchiveName}`, download: marianneArchiveName }}
             >
               Télécharger la police Marianne
             </Button>
             <em className={fr.cx('fr-text--sm', 'fr-mb-0')}>
-              (hébergée par{' '}
+              (police réservée à l’État, voir{' '}
               <a href={marianneFontUrl} target="_blank" rel="noopener noreferrer">
                 info.gouv.fr
               </a>
@@ -44,8 +44,7 @@ export function BeforeImportStep() {
           Dans Penpot, depuis le tableau de bord de votre équipe, ouvrez la section <strong>Polices</strong> du panneau de gauche.
         </li>
         <li>
-          Cliquez sur <strong>Ajouter police personnalisée</strong> et sélectionnez les <strong>12 fichiers</strong> du dossier décompressé{' '}
-          <strong>Marianne_2022 &gt; fontes desktop &gt; TTF</strong>.
+          Cliquez sur <strong>Ajouter police personnalisée</strong> et sélectionnez les <strong>12 fichiers</strong> du dossier décompressé.
         </li>
         <li>
           Une fois les variantes listées comme « en attente », cliquez sur <strong>Uploader tout</strong>.
