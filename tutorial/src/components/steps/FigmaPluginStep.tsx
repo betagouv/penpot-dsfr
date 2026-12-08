@@ -1,23 +1,15 @@
 import { fr } from '@codegouvfr/react-dsfr';
 import { Accordion } from '@codegouvfr/react-dsfr/Accordion';
 import { Alert } from '@codegouvfr/react-dsfr/Alert';
-import { Button, ButtonProps } from '@codegouvfr/react-dsfr/Button';
-import { ButtonsGroup } from '@codegouvfr/react-dsfr/ButtonsGroup';
+import { Button } from '@codegouvfr/react-dsfr/Button';
 import { useRef, useState } from 'react';
 
 import figmaPluginExportDoneImage from '@tutorial/src/assets/figma-plugin-export-done.png';
 import figmaPluginLibrariesImage from '@tutorial/src/assets/figma-plugin-libraries.png';
 import { Screenshot } from '@tutorial/src/components/Screenshot';
-import { DsfrFileKey, dsfrFiles } from '@tutorial/src/config/dsfr-files';
 import { figmaPluginSourceUrl, figmaPluginUrl, supportEmail } from '@tutorial/src/config/tutorial';
 
-export interface FigmaPluginStepProps {
-  // Optional DSFR files not imported, mockups using them would lose the link to the DSFR
-  notImportedFileKeys: DsfrFileKey[];
-  onImportFile: (key: DsfrFileKey) => void;
-}
-
-export function FigmaPluginStep({ notImportedFileKeys, onImportFile }: FigmaPluginStepProps) {
+export function FigmaPluginStep() {
   // Rare case kept collapsed, opened by the link of the export instructions
   const [areOtherLibrariesExpanded, setAreOtherLibrariesExpanded] = useState(false);
   const otherLibrariesRef = useRef<HTMLDivElement>(null);
@@ -67,7 +59,7 @@ export function FigmaPluginStep({ notImportedFileKeys, onImportFile }: FigmaPlug
             copie ou la version du DSFR utilisée dans Figma.
           </li>
           <li>
-            Pour vos autres bibliothèques (composants maison…), collez l’adresse de leur fichier dans Penpot : voir{' '}
+            Pour vos autres bibliothèques (composants maison…), collez dans le plugin le lien de leur fichier une fois transféré dans Penpot : voir{' '}
             <a
               href="#autres-bibliotheques"
               onClick={(event) => {
@@ -111,36 +103,6 @@ export function FigmaPluginStep({ notImportedFileKeys, onImportFile }: FigmaPlug
         }
       />
 
-      {notImportedFileKeys.length > 0 && (
-        <Alert
-          severity="info"
-          small
-          className={fr.cx('fr-mb-4w')}
-          description={
-            <>
-              <p className={fr.cx('fr-mb-2w')}>
-                Si vos maquettes utilisent des éléments des fichiers ci-dessous, importez-les d’abord, sinon ces éléments ne pourront pas être reliés
-                au DSFR.
-              </p>
-              <ButtonsGroup
-                inlineLayoutWhen="sm and up"
-                buttonsSize="small"
-                className={fr.cx('fr-mb-0')}
-                // Only rendered when there is at least one file
-                buttons={
-                  notImportedFileKeys.map((key): ButtonProps => ({
-                    children: `Importer « ${dsfrFiles[key].label} »`,
-                    priority: 'secondary',
-                    iconId: 'fr-icon-download-line',
-                    onClick: () => onImportFile(key),
-                  })) as [ButtonProps, ...ButtonProps[]]
-                }
-              />
-            </>
-          }
-        />
-      )}
-
       <h2 className={fr.cx('fr-h4', 'fr-mt-4w')}>2. Importer le résultat dans Penpot, sans l’ouvrir</h2>
       <p>
         Comme pour les fichiers DSFR, importez le fichier <code>.penpot</code> obtenu dans le projet de votre choix, dans la même équipe que vos
@@ -166,15 +128,15 @@ export function FigmaPluginStep({ notImportedFileKeys, onImportFile }: FigmaPlug
           </p>
           <ol>
             <li>
-              Transférez d’abord ceux qui n’utilisent que le DSFR, comme ci-dessus, et reliez-les au DSFR avec le script de l’étape suivante avant de
-              les ouvrir.
+              Transférez d’abord ceux qui n’utilisent que le DSFR : exportez-les et importez-les comme ci-dessus, puis reliez-les au DSFR comme
+              expliqué à l’étape « Relier vos maquettes au DSFR », avant de les ouvrir.
             </li>
             <li>
               Partagez-les : clic droit dans le tableau de bord, <strong>Ajouter comme bibliothèque partagée</strong>.
             </li>
             <li>
-              Pour les fichiers qui les utilisent, collez dans le plugin leur adresse Penpot (celle de la barre du navigateur, fichier ouvert), et
-              ainsi de suite jusqu’à vos maquettes.
+              Pour les fichiers qui les utilisent, collez dans le plugin le lien Penpot de ces bibliothèques (l’adresse affichée par le navigateur
+              quand le fichier est ouvert dans Penpot), et ainsi de suite jusqu’à vos maquettes.
             </li>
           </ol>
         </Accordion>

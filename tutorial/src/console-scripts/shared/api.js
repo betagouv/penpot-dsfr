@@ -1,5 +1,5 @@
 // Shared by the console scripts, inserted where a script has `// @include shared/api.js` (see `index.ts`).
-// Defines `log`, `warnLoudly`, `checkWebglRenderer`, `call` (Penpot RPC API with the session of the user) and `toVerbose`.
+// Defines `log`, `warnLoudly`, `enableWebglRenderer`, `call` (Penpot RPC API with the session of the user) and `toVerbose`.
 const started = Date.now();
 const log = (message) => console.log(`[${Math.round((Date.now() - started) / 1000)} s] ${message}`);
 
@@ -15,17 +15,24 @@ const warnLoudly = (title, lines) => {
 
 // The WebGL renderer is a choice of each person ("Your account > Settings"), offered unless the instance disables the
 // `render-switch` flag (enabled by default, so absent from `penpotFlags` on most instances). Without it, the DSFR files
-// are slow and some elements are drawn wrong (one-sided borders…)
-const checkWebglRenderer = async () => {
+// are slow and some elements are drawn wrong (one-sided borders…), so it is enabled like the settings switch does
+// (a profile prop the open tabs only read again once reloaded)
+const enableWebglRenderer = async () => {
   if (String(globalThis.penpotFlags ?? '').includes('disable-render-switch')) return;
   const profile = await call('get-profile', {});
   if (profile?.props?.renderer === 'wasm') return;
-  warnLoudly('LE RENDU WEBGL N’EST PAS ACTIVÉ SUR VOTRE COMPTE', [
-    'Sans lui, les fichiers du DSFR sont lents et certains éléments s’affichent mal',
-    '(par exemple les bordures des champs de formulaire).',
-    '',
-    'Pour l’activer : menu de votre profil en bas à gauche > Votre compte > Configuration > Rendu WebGL.',
-  ]);
+  try {
+    await call('update-profile-props', { '~:props': { '~:renderer': '~:wasm' } }, true);
+    log('Rendu WebGL activé sur votre compte : rechargez les onglets Penpot déjà ouverts pour en profiter.');
+  } catch (error) {
+    console.warn(error);
+    warnLoudly('LE RENDU WEBGL N’EST PAS ACTIVÉ SUR VOTRE COMPTE', [
+      'Sans lui, les fichiers du DSFR sont lents et certains éléments s’affichent mal',
+      '(par exemple les bordures des champs de formulaire).',
+      '',
+      'Pour l’activer : menu de votre profil en bas à gauche > Votre compte > Configuration > Rendu WebGL.',
+    ]);
+  }
 };
 
 // Large files take a while to download, so the progress is reported every few seconds
@@ -41,6 +48,11 @@ const call = async (method, body, transit = false) => {
   });
   if (!response.ok) {
     const text = await response.text();
+    // The SIG instance is behind Cloudflare, which answers its bot check page instead of the API when the session of
+    // the page has to be checked again
+    if (response.status === 403 && (response.headers.get('Content-Type') ?? '').includes('text/html')) {
+      throw new Error('Penpot a refusé la requête : rechargez la page Penpot (F5), puis collez à nouveau le script.');
+    }
     const error = new Error(`${method} : erreur ${response.status} ${text.slice(0, 500)}`);
     // Kept whole for the validation errors of `update-file`, whose details tell how to fix the file
     try {

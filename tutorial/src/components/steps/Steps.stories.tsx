@@ -95,7 +95,7 @@ export const OptionalFiles: Story = {
 };
 
 export const FigmaPlugin: Story = {
-  render: () => <FigmaPluginStep notImportedFileKeys={['modeles']} onImportFile={fn()} />,
+  render: () => <FigmaPluginStep />,
 };
 
 export const Relink: Story = {

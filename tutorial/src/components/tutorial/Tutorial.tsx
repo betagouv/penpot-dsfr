@@ -27,7 +27,6 @@ import {
   getSteps,
   initialTutorialState,
   isFirstStepAfterImports,
-  toFileStepId,
 } from '@tutorial/src/components/tutorial/model';
 import { dsfrFiles } from '@tutorial/src/config/dsfr-files';
 import { Release, getDsfrVersion } from '@tutorial/src/config/release';
@@ -156,18 +155,7 @@ export function Tutorial({ release, storageKey = 'penpot-dsfr-tutorial', initial
         content = <FontsStep />;
         break;
       case 'figma':
-        content = (
-          <FigmaPluginStep
-            notImportedFileKeys={availableFileKeys.filter((key) => !importedFileKeys.includes(key))}
-            onImportFile={(key) => {
-              setState((previousState) => ({
-                ...previousState,
-                optionalFiles: dsfrFiles[key].optional ? Array.from(new Set([...previousState.optionalFiles, key])) : previousState.optionalFiles,
-              }));
-              goTo(toFileStepId(key));
-            }}
-          />
-        );
+        content = <FigmaPluginStep />;
         break;
       case 'relink':
         content = <RelinkStep latestDsfrVersion={latestDsfrVersion} dsfrVersion={state.dsfrVersion} />;

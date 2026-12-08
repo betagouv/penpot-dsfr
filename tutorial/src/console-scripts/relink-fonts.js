@@ -16,7 +16,7 @@
   // @include shared/api.js
   // @include shared/fonts.js
 
-  await checkWebglRenderer();
+  await enableWebglRenderer();
 
   const teamFonts = await loadTeamFonts();
   log(`Polices de l’équipe : ${[...teamFonts.familyToId.keys()].join(', ') || 'aucune'}`);

@@ -77,7 +77,9 @@ export function RelinkStep({ latestDsfrVersion, dsfrVersion }: RelinkStepProps) 
             Une fois reliés, vos composants gardent l’apparence de {mockupsVersionLabel}. Pour passer l’un d’eux à la v{latestDsfrVersion}, faites un
             clic droit dessus puis <strong>Annuler les modifications</strong> : ses personnalisations (libellé, icône…) sont alors perdues.
           </p>
-          <p>Les composants retirés ou fortement remaniés depuis peuvent ne pas être reliés : vérifiez-les une fois le fichier ouvert.</p>
+          <p>
+            Les rares composants retirés ou très remaniés depuis ne peuvent pas être reliés : ils gardent leur apparence, et le script les signale.
+          </p>
         </>
       )}
     </>

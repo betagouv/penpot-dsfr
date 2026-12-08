@@ -14,7 +14,7 @@ export function BeforeImportStep() {
       {/* Seen before acting, so a colleague joining later knows only the second one is left to do */}
       <Notice
         className={fr.cx('fr-mt-2w')}
-        title="La police s’ajoute une seule fois pour toute l’équipe, alors que le rendu WebGL s’active sur le compte de chaque personne : invitez les membres de votre équipe à l’activer aussi."
+        title="La police s’ajoute une seule fois pour toute l’équipe, alors que le nouveau moteur d’affichage s’active sur le compte de chaque personne : invitez les membres de votre équipe à l’activer aussi."
       />
 
       <h2 className={fr.cx('fr-h4', 'fr-mt-4w')}>1. Ajouter la police Marianne à l’équipe</h2>
@@ -22,7 +22,6 @@ export function BeforeImportStep() {
       <ol>
         <li>
           Téléchargez la police avec le bouton ci-dessous, puis décompressez l’archive.
-          {/* The source page next to the archive, to find it again if its address changes */}
           <div className={fr.cx('fr-my-2w')} style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.5rem 1rem' }}>
             <Button
               iconId="fr-icon-download-line"
@@ -49,14 +48,14 @@ export function BeforeImportStep() {
           <strong>Marianne_2022 &gt; fontes desktop &gt; TTF</strong>.
         </li>
         <li>
-          Une fois les variantes listées comme « en attente », cliquez sur <strong>Tout téléverser</strong>.
+          Une fois les variantes listées comme « en attente », cliquez sur <strong>Uploader tout</strong>.
         </li>
       </ol>
 
-      <h2 className={fr.cx('fr-h4', 'fr-mt-4w')}>2. Activer le rendu WebGL sur votre compte</h2>
+      <h2 className={fr.cx('fr-h4', 'fr-mt-4w')}>2. Activer le nouveau moteur d’affichage sur votre compte</h2>
       <p>
-        Ce moteur de rendu de Penpot est bien plus fluide sur les gros fichiers du DSFR, et sans lui la mise en page de certains éléments, comme les
-        bordures des champs de formulaire, s’affiche mal : activez-le avant d’ouvrir le moindre fichier.
+        Ce moteur, appelé « rendu WebGL » dans Penpot, est bien plus fluide sur les gros fichiers du DSFR, et sans lui la mise en page de certains
+        éléments, comme les bordures des champs de formulaire, s’affiche mal : activez-le avant d’ouvrir le moindre fichier.
       </p>
       <ol>
         <li>

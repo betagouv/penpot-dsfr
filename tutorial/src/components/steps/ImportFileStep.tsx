@@ -40,14 +40,14 @@ export function ImportFileStep({ file, releaseFile, previousFileKeys }: ImportFi
         {previousFileKeys.length === 0 && (
           <li>
             Dans Penpot, depuis le tableau de bord de votre équipe, créez un projet nommé par exemple <code>DSFR</code> avec le bouton{' '}
-            <strong>+ Nouveau projet</strong>.
+            <strong>+ Nouveau projet</strong> en haut à droite.
           </li>
         )}
         <li>
           Dans Penpot, survolez votre projet <code>DSFR</code> et cliquez sur le bouton d’options <strong>…</strong> qui apparaît.
         </li>
         <li>
-          Choisissez <strong>Importer des fichiers Penpot</strong>, sélectionnez le fichier téléchargé et validez.
+          Choisissez <strong>Importer fichiers</strong>, sélectionnez le fichier téléchargé et validez.
           {releaseFile.size > 50 * 1024 * 1024 && ' Ce fichier est volumineux, l’import peut prendre plusieurs minutes.'}
         </li>
         <li>

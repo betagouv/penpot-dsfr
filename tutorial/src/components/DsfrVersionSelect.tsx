@@ -32,7 +32,7 @@ export function DsfrVersionSelect({ latestVersion, value, onChange, disabled = f
           ) : (
             <>
               Elle figure dans le nom des bibliothèques DSFR de vos fichiers (onglet <strong>Assets</strong> puis <strong>Libraries</strong> dans
-              Figma).
+              Figma). Vos maquettes mêlent plusieurs versions ? Choisissez la plus ancienne.
             </>
           )
         }

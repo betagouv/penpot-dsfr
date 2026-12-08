@@ -27,7 +27,7 @@
   if (/file-id=/.test(location.href)) {
     throw new Error('Lancez ce script depuis le tableau de bord de l’équipe, sans ouvrir le fichier de maquettes');
   }
-  await checkWebglRenderer();
+  await enableWebglRenderer();
 
   const files = [];
   for (const project of await call('get-projects', { teamId })) {
@@ -400,4 +400,13 @@
     }
   }
   log(changes.length ? 'Terminé : vous pouvez ouvrir le fichier.' : 'Terminé : rien à relier, vous pouvez ouvrir le fichier.');
+  // Repeated at the end, the warnings above being lost among the progress lines
+  const detachedCount = warnings.filter((warning) => warning.includes('non relié, détaché')).length;
+  if (detachedCount) {
+    warnLoudly(`${detachedCount} ÉLÉMENT(S) NON RELIÉ(S) AU DSFR`, [
+      'Ils gardent leur apparence, mais ne sont plus des composants du DSFR.',
+      'Leurs noms sont listés plus haut (« non relié, détaché »). Si besoin, remplacez-les dans',
+      'le fichier par leur équivalent DSFR, depuis l’onglet Ressources.',
+    ]);
+  }
 })().catch((error) => console.error('Le script s’est arrêté :', error));

@@ -104,8 +104,8 @@ export function OpenConsoleInstructions({ script, pastingAlreadyAllowed = false 
   return (
     <>
       <li>
-        Ouvrez la console de votre navigateur : <kbd>F12</kbd> puis l’onglet <strong>Console</strong>. Sous macOS, utilisez{' '}
-        <kbd style={{ whiteSpace: 'nowrap' }}>Cmd + Option + J</kbd> avec les navigateurs Chrome et Edge, ou{' '}
+        Dans l’onglet Penpot (pas celui de ce tutoriel), ouvrez la console du navigateur : <kbd>F12</kbd> puis l’onglet <strong>Console</strong>. Sous
+        macOS, utilisez <kbd style={{ whiteSpace: 'nowrap' }}>Cmd + Option + J</kbd> avec les navigateurs Chrome et Edge, ou{' '}
         <kbd style={{ whiteSpace: 'nowrap' }}>Cmd + Option + K</kbd> avec Firefox.
       </li>
       <li>
@@ -120,21 +120,23 @@ export function OpenConsoleInstructions({ script, pastingAlreadyAllowed = false 
           copyright="Mozilla Firefox"
           caption="Vider la console, puis coller le script sur sa dernière ligne"
         />
+        {!pastingAlreadyAllowed && (
+          <>
+            <p className={fr.cx('fr-mt-2w', 'fr-mb-1w')}>
+              <strong>Le navigateur refuse le collage ?</strong> C’est une protection de Chrome, Edge et Firefox la première fois : tapez au clavier
+              la phrase qu’il indique (<code>autoriser le collage</code> ou <code>allow pasting</code>), appuyez sur <kbd>Entrée</kbd> si elle le
+              demande, puis collez à nouveau.
+            </p>
+            <Screenshot
+              src={consoleAllowPastingImage}
+              alt="Console de Firefox : le message « Attention aux fraudes » demande de saisir « autoriser le collage » ; la ligne en dessous est entourée avec la mention « Tapez « autoriser le collage » ici, puis collez à nouveau »."
+              maxWidth={720}
+              copyright="Mozilla Firefox"
+              caption="Le message affiché par Firefox au premier collage"
+            />
+          </>
+        )}
       </li>
-      {!pastingAlreadyAllowed && (
-        <li>
-          <strong>Le navigateur refuse le collage ?</strong> C’est une protection de Chrome, Edge et Firefox la première fois : tapez au clavier la
-          phrase qu’il indique (<code>autoriser le collage</code> ou <code>allow pasting</code>), appuyez sur <kbd>Entrée</kbd> si elle le demande,
-          puis collez à nouveau.
-          <Screenshot
-            src={consoleAllowPastingImage}
-            alt="Console de Firefox : le message « Attention aux fraudes » demande de saisir « autoriser le collage » ; la ligne en dessous est entourée avec la mention « Tapez « autoriser le collage » ici, puis collez à nouveau »."
-            maxWidth={720}
-            copyright="Mozilla Firefox"
-            caption="Le message affiché par Firefox au premier collage"
-          />
-        </li>
-      )}
       <li>
         Appuyez sur <kbd>Entrée</kbd> pour lancer le script.
         <Screenshot

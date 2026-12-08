@@ -46,20 +46,16 @@ export function ImportCoreStep({ bundle }: ImportCoreStepProps) {
       <ol>
         <li>
           Dans Penpot, depuis le tableau de bord de votre équipe, créez un projet nommé par exemple <code>DSFR</code> avec le bouton{' '}
-          <strong>+ Nouveau projet</strong>.
+          <strong>+ Nouveau projet</strong> en haut à droite.
         </li>
         <li>
           Survolez ce projet et cliquez sur le bouton d’options <strong>…</strong> qui apparaît.
         </li>
         <li>
-          Choisissez <strong>Importer des fichiers Penpot</strong>, sélectionnez le fichier téléchargé et validez.
+          Choisissez <strong>Importer fichiers</strong>, sélectionnez le fichier téléchargé et validez.
         </li>
         <li>
           Patientez jusqu’à la fin de l’import, qui peut prendre <strong>plusieurs minutes</strong>, en gardant l’onglet Penpot ouvert.
-        </li>
-        <li>
-          Vérifiez que les 3 fichiers sont listés dans la section <strong>Bibliothèques</strong> du panneau de gauche. Sinon, faites un clic droit sur
-          chacun d’eux et choisissez <strong>Ajouter comme bibliothèque partagée</strong>.
         </li>
       </ol>
 

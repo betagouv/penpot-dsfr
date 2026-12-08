@@ -46,7 +46,11 @@ export function WelcomeStep({
           Penpot
         </a>
         , l’outil de conception libre alternatif à Figma : les pictogrammes, les fondamentaux (couleurs, typographies, icônes…) et les composants,
-        puis, si vous le souhaitez, des exemples de pages. Comptez une quinzaine de minutes.
+        puis, si vous le souhaitez, des exemples de pages. Comptez une demi-heure, davantage si vous transférez des maquettes Figma.
+      </p>
+      <p>
+        Il s’adresse à la personne qui installe le DSFR pour son équipe, une seule fois : l’équipe est l’espace Penpot que partagent les membres de
+        votre service. Votre équipe utilise déjà le DSFR dans Penpot ? Demandez à y être invité, il n’y a rien à installer.
       </p>
 
       {/* Testers skipped this choice when it was a list among others, and installed the DSFR on another instance */}
@@ -60,14 +64,14 @@ export function WelcomeStep({
       >
         <p>
           Le DSFR s’installe dans l’instance et l’équipe où vous concevrez vos maquettes. Par défaut, utilisez{' '}
-          <strong>l’instance du Service d’information du Gouvernement (SIG)</strong>, qui gère le DSFR.
+          <strong>l’instance interministérielle</strong>, proposée par le Service d’information du Gouvernement (SIG) qui gère le DSFR.
         </p>
         <Button
           iconId="fr-icon-external-link-line"
           iconPosition="right"
           linkProps={{ href: penpotSigUrl, target: '_blank', rel: 'noopener noreferrer' }}
         >
-          Ouvrir l’instance du SIG
+          Ouvrir l’instance interministérielle
         </Button>
         <ul className={fr.cx('fr-mt-2w', 'fr-mb-0', 'fr-text--sm')}>
           <li>Votre administration a sa propre instance ? Utilisez-la en priorité.</li>
@@ -99,11 +103,6 @@ export function WelcomeStep({
               </span>
             ),
             nativeInputProps: checkboxProps('team'),
-          },
-          {
-            label:
-              'Si Chrome ou Edge est déjà installé sur votre ordinateur, utilisez-le : ils gèrent mieux que Firefox et Safari les fichiers volumineux du DSFR. Sinon, votre navigateur habituel convient.',
-            nativeInputProps: checkboxProps('browser'),
           },
           {
             label: 'Gardez cette page ouverte à côté de Penpot pendant l’installation, pour suivre les étapes au fur et à mesure.',
