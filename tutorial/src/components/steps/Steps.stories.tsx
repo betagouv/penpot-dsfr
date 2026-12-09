@@ -95,15 +95,19 @@ export const OptionalFiles: Story = {
 };
 
 export const FigmaTransfer: Story = {
-  render: () => <FigmaTransferStep exportMethod={null} onExportMethodChange={fn()} />,
+  render: () => <FigmaTransferStep exportMethod={null} onExportMethodChange={fn()} conversionPlace="online" onConversionPlaceChange={fn()} />,
 };
 
 export const FigmaTransferManual: Story = {
-  render: () => <FigmaTransferStep exportMethod="manual" onExportMethodChange={fn()} />,
+  render: () => <FigmaTransferStep exportMethod="manual" onExportMethodChange={fn()} conversionPlace="online" onConversionPlaceChange={fn()} />,
+};
+
+export const FigmaTransferLocal: Story = {
+  render: () => <FigmaTransferStep exportMethod="manual" onExportMethodChange={fn()} conversionPlace="local" onConversionPlaceChange={fn()} />,
 };
 
 export const FigmaTransferScript: Story = {
-  render: () => <FigmaTransferStep exportMethod="script" onExportMethodChange={fn()} />,
+  render: () => <FigmaTransferStep exportMethod="script" onExportMethodChange={fn()} conversionPlace="online" onConversionPlaceChange={fn()} />,
 };
 
 export const Relink: Story = {

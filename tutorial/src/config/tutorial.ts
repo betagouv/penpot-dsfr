@@ -8,6 +8,12 @@ export const marianneFontUrl = 'https://www.info.gouv.fr/marque-de-letat/la-typo
 export const marianneArchiveName = 'marianne-penpot.zip';
 // Converts Figma files into Penpot ones
 export const importerUrl = 'https://importer.penpot.dev/';
+// Same tool run on a computer of the organization, for confidential mockups
+// TODO: not published yet, confirm its name with Penpot before merging
+export const importerDockerImage = 'penpotapp/importer:latest';
+export const importerLocalUrl = 'http://127.0.0.1:4321';
+// It only listens on this computer, and needs memory for large files
+export const importerDockerCommand = `docker run --rm -p 127.0.0.1:4321:4321 ${importerDockerImage}`;
 // Given to the importer for every library that is not uploaded, otherwise it detaches their components. The file does not
 // need to exist: the relink script then finds the DSFR library of each component
 export const importerPlaceholderLink = `${penpotSigUrl}/#/workspace?file-id=d5f2a1c4-0000-4000-8000-000000000001`;

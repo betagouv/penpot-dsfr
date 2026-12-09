@@ -159,6 +159,8 @@ export function Tutorial({ release, storageKey = 'penpot-dsfr-tutorial', initial
           <FigmaTransferStep
             exportMethod={state.figmaExportMethod}
             onExportMethodChange={(figmaExportMethod) => setState((previousState) => ({ ...previousState, figmaExportMethod }))}
+            conversionPlace={state.conversionPlace ?? 'online'}
+            onConversionPlaceChange={(conversionPlace) => setState((previousState) => ({ ...previousState, conversionPlace }))}
           />
         );
         break;

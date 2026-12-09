@@ -8,6 +8,8 @@ export type StepId = 'welcome' | 'before-import' | 'core' | 'optional-files' | '
 
 // How the Figma files are saved on the computer before being converted: one by one by hand, or all at once with a script
 export type FigmaExportMethod = 'manual' | 'script';
+// Where the Figma files are converted: on the online tool, or on a computer of the organization for confidential mockups
+export type ConversionPlace = 'online' | 'local';
 
 export interface TutorialState {
   stepId: StepId;
@@ -17,6 +19,8 @@ export interface TutorialState {
   // DSFR version of the Figma mockups to transfer, components of another version than the converted one may lose their link
   dsfrVersion: string | null;
   figmaExportMethod: FigmaExportMethod | null;
+  // Missing from a progress stored before this question, read as online
+  conversionPlace?: ConversionPlace;
   // Items of the "before starting" checklist ticked by the user, only a reminder that never blocks
   checkedPrerequisites: string[];
 }
@@ -27,6 +31,7 @@ export const initialTutorialState: TutorialState = {
   hasFigmaFiles: null,
   dsfrVersion: null,
   figmaExportMethod: null,
+  conversionPlace: 'online',
   checkedPrerequisites: [],
 };
 

@@ -29,7 +29,19 @@ export function CopyableText({ label, text }: CopyableTextProps) {
 
   return (
     <div className={fr.cx('fr-my-2w')}>
-      <code style={{ display: 'block', overflowWrap: 'anywhere', userSelect: 'all', marginBottom: '0.5rem' }}>{text}</code>
+      {/* Same grey box as the script listings, the DSFR has no style for code */}
+      <code
+        style={{
+          display: 'block',
+          overflowWrap: 'anywhere',
+          userSelect: 'all',
+          marginBottom: '0.5rem',
+          padding: '0.75rem 1rem',
+          background: fr.colors.decisions.background.alt.grey.default,
+        }}
+      >
+        {text}
+      </code>
       <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.5rem 1rem' }}>
         <Button iconId="fr-icon-clipboard-line" priority="secondary" size="small" onClick={copy}>
           {label}

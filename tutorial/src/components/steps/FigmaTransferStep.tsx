@@ -1,5 +1,4 @@
 import { fr } from '@codegouvfr/react-dsfr';
-import { Alert } from '@codegouvfr/react-dsfr/Alert';
 import { Button } from '@codegouvfr/react-dsfr/Button';
 import { RadioButtons } from '@codegouvfr/react-dsfr/RadioButtons';
 
@@ -10,16 +9,18 @@ import importerOptionsImage from '@tutorial/src/assets/importer-options.png';
 import { OpenConsoleInstructions } from '@tutorial/src/components/ConsoleScript';
 import { CopyableText } from '@tutorial/src/components/CopyableText';
 import { Screenshot } from '@tutorial/src/components/Screenshot';
-import { FigmaExportMethod } from '@tutorial/src/components/tutorial/model';
-import { importerPlaceholderLink, importerUrl, supportEmail } from '@tutorial/src/config/tutorial';
+import { ConversionPlace, FigmaExportMethod } from '@tutorial/src/components/tutorial/model';
+import { importerDockerCommand, importerLocalUrl, importerPlaceholderLink, importerUrl, supportEmail } from '@tutorial/src/config/tutorial';
 import { exportFigmaFilesScript } from '@tutorial/src/console-scripts';
 
 export interface FigmaTransferStepProps {
   exportMethod: FigmaExportMethod | null;
   onExportMethodChange: (exportMethod: FigmaExportMethod) => void;
+  conversionPlace: ConversionPlace;
+  onConversionPlaceChange: (conversionPlace: ConversionPlace) => void;
 }
 
-export function FigmaTransferStep({ exportMethod, onExportMethodChange }: FigmaTransferStepProps) {
+export function FigmaTransferStep({ exportMethod, onExportMethodChange, conversionPlace, onConversionPlaceChange }: FigmaTransferStepProps) {
   return (
     <>
       <p>
@@ -62,25 +63,35 @@ export function FigmaTransferStep({ exportMethod, onExportMethodChange }: FigmaT
       {exportMethod && (
         <>
           <h2 className={fr.cx('fr-h4', 'fr-mt-4w')}>2. Les convertir pour Penpot</h2>
-          <Alert
-            severity="info"
-            small
-            className={fr.cx('fr-mb-4w')}
-            description={
-              <>
-                Vos fichiers sont envoyés, le temps de leur conversion, aux serveurs de Penpot, un logiciel libre édité par une entreprise espagnole.
-                Si vos maquettes sont confidentielles, écrivez-nous avant de continuer : <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.
-              </>
-            }
+          <RadioButtons
+            legend="Où convertir vos fichiers ?"
+            name="conversion-place"
+            options={[
+              {
+                label: 'Avec l’outil en ligne de Penpot',
+                hintText: 'Le plus simple. Vos fichiers passent par les serveurs de Penpot, une entreprise espagnole, le temps de la conversion.',
+                illustration: <span className={fr.cx('fr-icon-cloud-line', 'fr-icon--lg')} aria-hidden="true" />,
+                nativeInputProps: { value: 'online', checked: conversionPlace === 'online', onChange: () => onConversionPlaceChange('online') },
+              },
+              {
+                label: 'Sur un ordinateur de mon organisation',
+                hintText: 'Pour les maquettes confidentielles, avec l’aide d’une personne technique.',
+                illustration: <span className={fr.cx('fr-icon-lock-line', 'fr-icon--lg')} aria-hidden="true" />,
+                nativeInputProps: { value: 'local', checked: conversionPlace === 'local', onChange: () => onConversionPlaceChange('local') },
+              },
+            ]}
           />
+          {conversionPlace === 'local' && <LocalImporter />}
           <ol>
             <li>
-              Ouvrez l’outil de conversion de Penpot, en anglais :
+              {conversionPlace === 'local'
+                ? 'Sur l’ordinateur où il est lancé, ouvrez l’outil de conversion, en anglais :'
+                : 'Ouvrez l’outil de conversion de Penpot, en anglais :'}
               <div className={fr.cx('fr-mt-2w', 'fr-mb-3w')}>
                 <Button
                   iconId="fr-icon-external-link-line"
                   iconPosition="right"
-                  linkProps={{ href: importerUrl, target: '_blank', rel: 'noopener noreferrer' }}
+                  linkProps={{ href: conversionPlace === 'local' ? importerLocalUrl : importerUrl, target: '_blank', rel: 'noopener noreferrer' }}
                 >
                   Ouvrir l’outil de conversion
                 </Button>
@@ -162,6 +173,32 @@ export function FigmaTransferStep({ exportMethod, onExportMethodChange }: FigmaT
         </>
       )}
     </>
+  );
+}
+
+// For confidential mockups: the same tool, run with Docker so the files never leave the organization
+function LocalImporter() {
+  return (
+    <div className={fr.cx('fr-mb-4w')}>
+      <p>
+        Le plus simple est de voir ça avec <strong>une personne technique de votre organisation</strong> : envoyez-lui vos fichiers <code>.fig</code>{' '}
+        et cette page, et restez avec elle pendant la conversion si besoin. Rien à installer à part Docker, et aucun fichier ne sort de son
+        ordinateur.
+      </p>
+      <p>
+        Sur un ordinateur puissant, avec <strong>Docker</strong>, elle lance cette commande :
+      </p>
+      <CopyableText label="Copier la commande" text={importerDockerCommand} />
+      <p>
+        Toujours sur cet ordinateur, l’outil s’ouvre ensuite à l’adresse <code>{importerLocalUrl}</code>, avec le bouton{' '}
+        <strong>Ouvrir l’outil de conversion</strong> ci-dessous.
+      </p>
+      <p className={fr.cx('fr-text--sm')}>
+        Laissez au moins 8 Go de mémoire à Docker : les gros fichiers en ont besoin. Arrêtez l’outil avec <kbd>Ctrl</kbd> + <kbd>C</kbd> une fois
+        terminé. Une question ? Écrivez-nous : <a href={`mailto:${supportEmail}`}>{supportEmail}</a>. Nous étudions la possibilité de proposer cet
+        outil sur les serveurs de l’État, pour éviter cette étape.
+      </p>
+    </div>
   );
 }
 
